@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zumbara — Todos os jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0c08;--card:#1c160e;--line:#3a2c18;--ink:#f6ecd8;--mute:#bfae8e;--gold:#ffc83d;--red:#e8262e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a2410,transparent),var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+header{max-width:1100px;margin:0 auto;padding:36px 16px 10px}
+h1{font:clamp(44px,9vw,84px)/.95 Bangers,Impact,sans-serif;letter-spacing:1px;margin:0;color:var(--gold);text-shadow:4px 4px 0 #7a1a10}
+.sub{color:var(--mute);margin:10px 0 0;font-size:17px}
+.back{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px}
+.back:hover{color:var(--gold)}
+h2{max-width:1100px;margin:28px auto 10px;padding:0 16px;font:28px Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--ink)}
+.grid{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;transition:transform .12s,border-color .12s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none}
+.emo{font-size:40px;line-height:1}
+.name{font:26px/1.05 Bangers,Impact,sans-serif;letter-spacing:.5px;color:var(--gold)}
+.desc{color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#2a2014;color:var(--ink)}
+.tag.on{background:#173a1c;color:#8ff0a0}
+footer{max-width:1100px;margin:36px auto 0;padding:18px 16px 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://zumbara.net/">← zumbara.net</a>
+  <h1>Todos os jogos</h1>
+  <p class="sub">Jogos criados pelo Lucas. Funcionam no computador, iPad e celular.</p>
+</header>
+
+<h2>Ação e aventura</h2>
+<div class="grid">
+  <a class="card" href="world-war-3/"><span class="emo">🪖</span><span class="name">World War 3</span><span class="desc">Time azul contra time vermelho num campo de batalha 3D. Atire, esconda-se e ganhe 90 pontos por abate.</span><span class="tags"><span class="tag on">Online</span><span class="tag">3D</span><span class="tag">Ranking</span></span></a>
+  <a class="card" href="briga-dos-molengas/"><span class="emo">🥊</span><span class="name">Briga dos Molengas</span><span class="desc">Bonecos molengas brigando em telhados, elevadores, metrô e muito mais.</span><span class="tags"><span class="tag on">Online</span><span class="tag">3D</span></span></a>
+  <a class="card" href="fuga-manual/"><span class="emo">🚗</span><span class="name">Fuga Manual</span><span class="desc">Derrote os monstros gigantes, vença a enfermeira e fuja num carro de marcha manual.</span><span class="tags"><span class="tag">3D</span><span class="tag">Loja</span></span></a>
+  <a class="card" href="arthur-leao/"><span class="emo">🦁</span><span class="name">Arthur Leão</span><span class="desc">Arthur vira leão, luta com a serpente, foge da enfermeira e enfrenta monstros gigantes.</span><span class="tags"><span class="tag">3D</span><span class="tag">Loja</span></span></a>
+  <a class="card" href="monstros-vs-herois/"><span class="emo">👹</span><span class="name">Monstros vs Heróis</span><span class="desc">Grandes monstros contra minúsculos heróis.</span><span class="tags"><span class="tag">3D</span></span></a>
+  <a class="card" href="formigas-contra-o-megalo/"><span class="emo">🐜</span><span class="name">Formigas contra o Megalo</span><span class="desc">Formigas armadas contra múmias, zumbis e o Megalo azul.</span><span class="tags"><span class="tag">Ação</span></span></a>
+  <a class="card" href="batalha-dos-robos/"><span class="emo">🤖</span><span class="name">Batalha dos Robôs</span><span class="desc">Sérgio, Sage, Sho e Dumplin no espaço, no banco e na casa assombrada.</span><span class="tags"><span class="tag">Ação</span></span></a>
+  <a class="card" href="fuga-do-ratatouille/"><span class="emo">🐀</span><span class="name">Fuga do Ratatouille Dançante</span><span class="desc">Corra e fuja do Ratatouille Dançante.</span><span class="tags"><span class="tag">3D</span></span></a>
+  <a class="card" href="https://zumbara.net/the-walking-red/"><span class="emo">🧟</span><span class="name">The Walking Red</span><span class="desc">Zumbis num Brasil do futuro, de São Paulo a Brasília.</span><span class="tags"><span class="tag">Ação</span></span></a>
+</div>
+
+<h2>Terror</h2>
+<div class="grid">
+  <a class="card" href="hospital-abandonado/"><span class="emo">🏥</span><span class="name">Hospital Abandonado</span><span class="desc">Fuja pelo labirinto do hospital abandonado em sangue.</span><span class="tags"><span class="tag">3D</span><span class="tag">Ranking</span></span></a>
+  <a class="card" href="7-noites-no-hospital/"><span class="emo">🐈</span><span class="name">7 Noites no Hospital</span><span class="desc">Sobreviva 7 noites fugindo da enfermeira e da veterinária, com um gato que acha comida.</span><span class="tags"><span class="tag">3D</span></span></a>
+</div>
+
+<h2>Esportes e corrida</h2>
+<div class="grid">
+  <a class="card" href="https://zumbara.net/mini-football-cup/"><span class="emo">⚽</span><span class="name">Mini Football Cup</span><span class="desc">Futebol 3D com dezesseis seleções.</span><span class="tags"><span class="tag on">Online</span><span class="tag">3D</span></span></a>
+  <a class="card" href="tennis-masters/"><span class="emo">🎾</span><span class="name">Tennis Masters</span><span class="desc">Tênis 3D com carreira e ranking.</span><span class="tags"><span class="tag">3D</span></span></a>
+  <a class="card" href="https://zumbara.net/race-legends/"><span class="emo">🏎️</span><span class="name">Race Legends</span><span class="desc">Corrida de fórmula com circuitos e carros.</span><span class="tags"><span class="tag">Corrida</span></span></a>
+</div>
+
+<h2>Quiz e aprender</h2>
+<div class="grid">
+  <a class="card" href="facroonty-go/"><span class="emo">⚡</span><span class="name">Facroonty Go</span><span class="desc">Quiz online com bolinhas correndo. Um ponto por resposta certa e troféu do mês.</span><span class="tags"><span class="tag on">Online</span><span class="tag">Ranking</span></span></a>
+  <a class="card" href="https://zumbara.net/zumbara/"><span class="emo">🧮</span><span class="name">Zumbara Math Challenge</span><span class="desc">60 segundos de contas rápidas antes da capivara zumbi te morder.</span><span class="tags"><span class="tag">Ranking</span></span></a>
+  <a class="card" href="chutonerka-math-quest/"><span class="emo">📐</span><span class="name">Chutonerka Math Quest</span><span class="desc">Aventura de matemática.</span><span class="tags"><span class="tag">Aprender</span></span></a>
+  <a class="card" href="dictee-de-claude/"><span class="emo">🇫🇷</span><span class="name">Dictée de Claude</span><span class="desc">Ouça a palavra em francês e escreva certo.</span><span class="tags"><span class="tag">Aprender</span></span></a>
+</div>
+
+<footer>zumbara.net · feito pelo Lucas</footer>
+</body>
+</html>

@@ -1,0 +1,1414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tennis Masters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#07080A; --surface:#101216; --line:#23272F; --text:#F2F3F5; --muted:#9AA1AD; --accent:#D8F12A; --red:#D42A24; color-scheme:dark; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#07080A; --surface:#101216; --line:#23272F; --text:#F2F3F5; --muted:#9AA1AD; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#07080A; --surface:#101216; --line:#23272F; --text:#F2F3F5; --muted:#9AA1AD; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:'Saira Semi Condensed','Arial Narrow',Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;overscroll-behavior:none}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#app{position:relative;height:100%;width:100%;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.logo{font-family:'Allura','Snell Roundhand',cursive;font-weight:400;line-height:1;margin:0}
+.slant{clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.btn-primary{border:0;background:var(--accent);color:#0b0d10;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:18px;height:52px;min-width:190px;padding:0 34px}
+.btn-primary:active{filter:brightness(.9)}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px;height:46px;padding:0 18px;border-radius:2px}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border:1px solid var(--line);background:var(--surface);border-radius:2px;display:flex;align-items:center;justify-content:center;padding:0}
+.bar{display:flex;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px) 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar h2{margin:0;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+#s-home{justify-content:center;padding:0 clamp(24px,7vw,72px);overflow:hidden}
+#s-home svg.bg{position:absolute;right:-8%;top:-6%;width:62%;max-width:760px;height:auto;pointer-events:none}
+.home{position:relative;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.home .kicker{margin:0;font-size:15px;color:var(--muted)}
+.logo.xl{font-size:clamp(70px,14vw,140px)}
+.rule{width:140px;height:2px;background:var(--accent);margin-top:-12px}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px clamp(16px,4vw,40px) 24px}
+.field{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.field label{font-size:14px;color:var(--muted)}
+.field input{height:46px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:0 12px;font-size:17px;max-width:360px;-webkit-user-select:text;user-select:text}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);height:44px;padding:0 16px;font-size:15px;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{width:44px;height:44px;border-radius:50%;border:2px solid transparent}
+.swatches button[aria-pressed="true"]{border-color:var(--text)}
+.hub{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.me-card{flex:1 1 280px;max-width:420px;background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.me-card .big{display:flex;align-items:baseline;gap:14px}
+.me-card .big b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.me-card small{color:var(--muted);font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{border-top:1px solid var(--line);padding-top:6px}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv span{font-size:13px;color:var(--muted)}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch h3,.lb h3{margin:6px 0 2px;font-size:16px;font-weight:600}
+.chal{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#0c0e12;padding:8px 10px;text-align:left;width:100%}
+.chal .nm{flex:1;min-width:0}
+.chal .nm b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chal .nm small{color:var(--muted);font-size:13px}
+.chal em{font-style:normal;font-weight:700;color:var(--accent);font-size:14px}
+.lb{flex:2 1 340px;min-width:0}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+table.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.board td{padding:7px 6px;border-top:1px solid var(--line);font-size:15px}
+table.board td.r{width:38px;color:var(--muted);text-align:right}
+table.board td.c{width:48px;color:var(--muted);font-size:13px}
+table.board td.p{text-align:right;font-weight:600}
+table.board tr.me td{background:rgba(216,241,42,.12);color:var(--text)}
+table.board tr.me td.r{color:var(--accent)}
+table.board tr button{all:unset;cursor:pointer;display:block;width:100%}
+.tag{display:inline-block;font-size:11px;padding:0 5px;margin-left:6px;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.opts{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.opts>div{display:flex;flex-direction:column;gap:6px}
+.opts label{font-size:13px;color:var(--muted)}
+#s-match{background:#9cc7ea;touch-action:none}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.score{position:absolute;top:10px;left:12px;background:rgba(10,14,24,.88);border:1px solid rgba(255,255,255,.12);font-variant-numeric:tabular-nums;pointer-events:none;min-width:230px}
+.score .row{display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:16px;font-weight:600}
+.score .row+.row{border-top:1px solid rgba(255,255,255,.1)}
+.score .sv{width:9px;height:9px;border-radius:50%;background:transparent;flex:0 0 9px}
+.score .sv.on{background:var(--accent)}
+.score .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.score .sets{display:flex;gap:10px}
+.score .pt{min-width:30px;text-align:center;background:var(--accent);color:#0b0d10;padding:0 4px}
+.top-right{position:absolute;top:10px;right:12px;display:flex;gap:8px}
+.call{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:rgba(10,14,24,.82);padding:8px 20px;font-size:30px;font-weight:700;letter-spacing:.08em;display:none;pointer-events:none;white-space:nowrap}
+.call.on{display:block}
+.grade{position:absolute;top:36%;left:50%;transform:translateX(-50%);font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:none;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.grade.on{display:block}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);max-width:88%;background:rgba(10,14,24,.9);border:1px solid rgba(255,255,255,.14);padding:7px 14px;font-size:14px;text-align:center;display:none;pointer-events:none}
+.toast.on{display:block}
+.timing{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(360px,46vw);height:16px;background:rgba(10,14,24,.75);border:1px solid rgba(255,255,255,.2);display:none;pointer-events:none}
+.timing.on{display:block}
+.timing .z{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+.timing .z.ok{background:rgba(232,184,74,.35)}
+.timing .z.good{background:rgba(216,241,42,.45)}
+.timing .z.perfect{background:rgba(126,224,138,.9)}
+.timing .mk{position:absolute;top:-6px;bottom:-6px;width:4px;background:#fff;left:50%;transform:translateX(-50%)}
+.meter{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(300px,40vw);height:14px;background:rgba(10,14,24,.75);border:1px solid rgba(255,255,255,.2);display:none;pointer-events:none}
+.meter.on{display:block}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee08a,#d8f12a 70%,#ff5a4e)}
+#aimzone{position:absolute;left:0;top:70px;bottom:0;width:48%;touch-action:none}
+.joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,14,24,.25);display:none;pointer-events:none}
+.joy.on{display:block}
+.joy .k{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.4)}
+.joy-hint{position:absolute;left:20px;bottom:22px;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.acts{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;justify-items:center}
+.act{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,14,24,.55);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;touch-action:none;padding:0;color:#fff}
+.act.big{width:96px;height:96px;border:2px solid var(--accent)}
+.act.down{background:rgba(216,241,42,.45)}
+.netbtn{position:absolute;right:14px;bottom:232px;height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.45);background:rgba(10,14,24,.55);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.netbtn[aria-pressed="true"]{background:var(--accent);color:#0b0d10}
+.keys-hint{position:absolute;left:12px;bottom:12px;font-size:13px;color:#fff;background:rgba(10,14,24,.75);border:1px solid rgba(255,255,255,.15);padding:6px 10px;display:none;max-width:42%}
+body.desktop .keys-hint{display:block}
+body.desktop #aimzone,body.desktop .acts,body.desktop .joy-hint,body.desktop .netbtn{display:none}
+.overlay{position:absolute;inset:0;background:rgba(7,8,10,.84);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.overlay.on{display:flex}
+.panel{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto}
+.panel h3{margin:0;font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.note{color:var(--muted);font-size:15px;margin:0;line-height:1.45}
+.result{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.result b{font-size:40px;line-height:1}
+.gain{border:1px solid var(--accent);color:var(--accent);padding:8px 12px;font-size:16px}
+table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+table.st td{padding:5px 4px;border-top:1px solid var(--line);text-align:center}
+table.st td:first-child{text-align:left;font-weight:700}
+table.st td:last-child{text-align:right;font-weight:700}
+table.st td.l{color:var(--muted)}
+@media (max-height:500px){ .act{width:60px;height:60px;font-size:12px} .act.big{width:80px;height:80px} .netbtn{bottom:196px} .call{font-size:24px} .score .row{font-size:14px;padding:3px 8px} }
+</style>
+</head>
+<body>
+<main id="app">
+<section class="screen on" id="s-home" aria-label="Home">
+  <svg class="bg" viewBox="0 0 110 240" aria-hidden="true" fill="none" stroke="#1c2028" stroke-width="1"><rect x="5" y="2" width="100" height="236"/><line x1="18" y1="2" x2="18" y2="238"/><line x1="92" y1="2" x2="92" y2="238"/><line x1="5" y1="120" x2="105" y2="120" stroke="#d8f12a"/><line x1="18" y1="56" x2="92" y2="56"/><line x1="18" y1="184" x2="92" y2="184"/><line x1="55" y1="56" x2="55" y2="184"/></svg>
+  <div class="home">
+    <p class="kicker">3D tennis for iPhone, iPad and computer</p>
+    <h1 class="logo xl">Tennis Masters</h1>
+    <div class="rule"></div>
+    <button class="btn-primary slant" id="b-start">Start</button>
+  </div>
+</section>
+
+<section class="screen" id="s-new" aria-label="New career">
+  <header class="bar"><button class="icon-btn" data-go="s-home" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2>New career</h2></header>
+  <div class="scroll">
+    <p class="note">You start at the bottom of the rankings with 0 points. Every match you win is worth 200 points. Beat the computer players to climb toward the real stars at the top.</p>
+    <div class="field"><label for="f-name">Your name</label><input id="f-name" maxlength="22" placeholder="Your name" autocomplete="off"></div>
+    <div class="field"><label id="l-tour">Tour</label><div class="seg" id="f-tour" role="group" aria-labelledby="l-tour"></div></div>
+    <div class="field"><label id="l-hand">Plays</label><div class="seg" id="f-hand" role="group" aria-labelledby="l-hand"></div></div>
+    <div class="field"><label id="l-col">Kit colour</label><div class="swatches" id="f-col" role="group" aria-labelledby="l-col"></div></div>
+  </div>
+  <div class="bar" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end"><button class="btn-primary slant" id="b-create">Create</button></div>
+</section>
+
+<section class="screen" id="s-hub" aria-label="Rankings">
+  <header class="bar"><span class="logo" style="font-size:36px">Tennis Masters</span><span style="flex:1"></span><button class="btn-ghost" id="b-reset">New career</button></header>
+  <div class="scroll">
+    <div class="hub">
+      <div class="me-card">
+        <div class="big"><b id="me-rank">#–</b><div><div id="me-name" style="font-size:22px;font-weight:600"></div><small id="me-tour"></small></div></div>
+        <div class="kv"><div><b id="me-pts">0</b><span>Points</span></div><div><b id="me-wl">0–0</b><span>Won–lost</span></div><div><b id="me-lvl">74</b><span>Level</span></div></div>
+        <div class="ch"><h3>Challenge (win for +200 points)</h3><div id="chals"></div></div>
+        <div class="opts">
+          <div><label id="l-fmt">Match length</label><div class="seg" id="o-fmt" role="group" aria-labelledby="l-fmt"></div></div>
+          <div><label id="l-dif">Difficulty</label><div class="seg" id="o-dif" role="group" aria-labelledby="l-dif"></div></div>
+          <div><label id="l-snd">Sound</label><div class="seg" id="o-snd" role="group" aria-labelledby="l-snd"></div></div>
+          <div><label id="l-voc">Umpire voice</label><div class="seg" id="o-voc" role="group" aria-labelledby="l-voc"></div></div>
+        </div>
+      </div>
+      <div class="lb">
+        <div class="tabs"><div class="seg" id="o-board" role="group" aria-label="Leaderboard"></div></div>
+        <h3 id="lb-title">Leaderboard</h3>
+        <table class="board" id="board"></table>
+        <p class="note" style="margin-top:10px">Real players' points are from the rankings of 9 November 2026. Tap any player for an exhibition match (no points).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-match" aria-label="Match">
+  <canvas id="c3d"></canvas>
+  <div class="score" id="score"></div>
+  <div class="top-right"><button class="icon-btn" id="b-pause" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button></div>
+  <div class="call" id="call" role="status"></div>
+  <div class="grade" id="grade"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="timing" id="timing" aria-hidden="true"><div class="z ok" id="z-ok"></div><div class="z good" id="z-good"></div><div class="z perfect" id="z-perf"></div><div class="mk" id="mk"></div></div>
+  <div class="meter" id="meter" aria-hidden="true"><i id="meter-i"></i></div>
+  <div id="aimzone"></div>
+  <div class="joy" id="joy"><div class="k" id="joyk"></div></div>
+  <div class="joy-hint" id="joy-hint">Drag here to aim</div>
+  <button class="netbtn" id="b-net" aria-pressed="false">Net</button>
+  <div class="acts">
+    <button class="act" id="b-lob">Lob</button>
+    <button class="act" id="b-slice">Slice</button>
+    <button class="act" id="b-flat">Flat</button>
+    <button class="act big" id="b-top">Topspin</button>
+  </div>
+  <div class="keys-hint">Aim: arrows or WASD. Topspin: J or Space. Flat: K. Slice: L (aim short for a drop shot). Lob: I. Net: N. Pause: P.</div>
+  <div class="overlay" id="o-pause"><div class="panel">
+    <h3>Paused</h3>
+    <p class="note">You run to the ball on your own. Your job is timing and aim. When the white marker in the bar reaches the green centre, tap a shot. Drag on the left to aim: left or right for direction, up for deep, down for short. The white ring on the far court shows where you're aiming.</p>
+    <p class="note">To serve: tap once to toss, then tap again while the power bar is high. Net moves you forward to volley after your shot.</p>
+    <div class="row"><button class="btn-ghost" id="b-quit">Retire</button><button class="btn-primary slant" id="b-resume">Resume</button></div>
+  </div></div>
+  <div class="overlay" id="o-end"><div class="panel">
+    <div class="result"><b id="e-title"></b><span id="e-score" style="font-size:22px;font-weight:600"></span></div>
+    <div id="e-gain"></div>
+    <table class="st" id="e-stats"></table>
+    <div class="row"><button class="btn-primary slant" id="b-cont">Continue</button></div>
+  </div></div>
+</section>
+
+<div class="overlay" id="o-player" style="z-index:5"><div class="panel">
+  <h3 id="pp-name"></h3>
+  <p class="note" id="pp-info"></p>
+  <div class="row"><button class="btn-ghost" id="pp-close">Close</button><button class="btn-ghost" id="pp-exh">Exhibition</button><button class="btn-primary slant" id="pp-ch">Challenge</button></div>
+</div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+// Court in metres. x across (right +), y up, z along the court. Near player (index 0) defends z > 0.
+const CL = 11.885, SW = 4.115, DW = 5.485, SL = 6.40, NET_C = 0.914, NET_P = 1.07, NET_HALF = 6.4, BR = 0.033;
+const PHYS_DT = 1/120, GRAV = 9.81, MAGNUS = 2.4, DRAG = 0.0042;
+const T_PERFECT = 0.07, T_GOOD = 0.16, T_OK = 0.28, T_MAX = 0.38;
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+function rnd(a, b){ return a + Math.random()*(b - a); }
+function gauss(){ return (Math.random() + Math.random() + Math.random() - 1.5)*1.15; }
+function netH(x){ const k = Math.min(1, (x/NET_HALF)*(x/NET_HALF)); return NET_C + (NET_P - NET_C)*k; }
+function sgn(v){ return v < 0 ? -1 : 1; }
+
+/* ---------- ball physics (shared by game and predictor) ---------- */
+function ballStep(b, dt, ev){
+  const sp = Math.hypot(b.vx, b.vy, b.vz);
+  const d = DRAG*sp;
+  b.vx -= b.vx*d*dt; b.vz -= b.vz*d*dt;
+  b.vy -= (GRAV + MAGNUS*b.spin + b.vy*d)*dt;
+  const pz = b.z;
+  b.x += b.vx*dt; b.y += b.vy*dt; b.z += b.vz*dt;
+  // net
+  if (!b.netted && (pz > 0) !== (b.z > 0) && Math.abs(b.x) < NET_HALF){
+    const f = pz/(pz - b.z), yAt = b.y - b.vy*dt*(1 - f);
+    if (yAt < netH(b.x) + BR){
+      b.netted = true; b.z = pz > 0 ? 0.05 : -0.05; b.vz = -b.vz*0.12; b.vx *= 0.3; b.vy = Math.min(b.vy, 0)*0.3;
+      if (ev) ev.push({ t:'net' });
+    } else if (yAt < netH(b.x) + BR + 0.04 && ev) ev.push({ t:'cord' });
+  }
+  // bounce
+  if (b.y <= BR && b.vy < 0){
+    b.y = BR;
+    const cor = 0.74 - 0.12*Math.max(0, -b.spin) + 0.04*Math.max(0, b.spin);
+    b.vy = -b.vy*cor;
+    const fh = 0.80 + 0.08*clamp(b.spin, -1, 1);
+    b.vx *= fh; b.vz *= fh;
+    b.spin *= 0.45;
+    if (b.vy < 0.4) b.vy = 0;
+    if (ev) ev.push({ t:'bounce', x:b.x, z:b.z });
+    return true;
+  }
+  return false;
+}
+function cloneBall(b){ return { x:b.x, y:b.y, z:b.z, vx:b.vx, vy:b.vy, vz:b.vz, spin:b.spin, netted:b.netted }; }
+// trajectory: [{t,x,y,z,b}] with b = bounces so far
+function predict(b, tMax){
+  const s = cloneBall(b), out = [];
+  let bounces = 0;
+  for (let t = 0; t < tMax; t += PHYS_DT){
+    if (ballStep(s, PHYS_DT, null)) bounces++;
+    out.push({ t: t + PHYS_DT, x:s.x, y:s.y, z:s.z, b:bounces, side: s.z > 0 ? 1 : -1, netted:s.netted });
+    if (bounces >= 2) break;
+  }
+  return out;
+}
+// find launch velocity from p0 to land at (tx,tz) with given horizontal speed and spin
+function solveShot(p0, tx, tz, vh, spin, minClear){
+  const dx = tx - p0.x, dz = tz - p0.z, D = Math.hypot(dx, dz), ux = dx/D, uz = dz/D;
+  let speed = vh;
+  for (let attempt = 0; attempt < 10; attempt++){
+    let lo = -8, hi = 26, best = null;
+    for (let it = 0; it < 22; it++){
+      const vy = (lo + hi)/2;
+      const r = flight(p0, ux*speed, vy, uz*speed, spin, D, ux, uz);
+      if (r.dist < D) lo = vy; else hi = vy;
+      best = { vy, r };
+    }
+    if (best && best.r.netClear >= minClear) return { vx: ux*speed, vy: best.vy, vz: uz*speed, spin, clear: best.r.netClear };
+    speed *= 0.9;
+  }
+  return { vx: ux*speed, vy: 6, vz: uz*speed, spin, clear: -1 };
+}
+function flight(p0, vx, vy, vz, spin, D, ux, uz){
+  const s = { x:p0.x, y:p0.y, z:p0.z, vx, vy, vz, spin, netted:true };
+  let netClear = 99, pz = s.z;
+  for (let i = 0; i < 500; i++){
+    const sp = Math.hypot(s.vx, s.vy, s.vz), d = DRAG*sp;
+    s.vx -= s.vx*d*PHYS_DT; s.vz -= s.vz*d*PHYS_DT; s.vy -= (GRAV + MAGNUS*spin + s.vy*d)*PHYS_DT;
+    s.x += s.vx*PHYS_DT; s.y += s.vy*PHYS_DT; s.z += s.vz*PHYS_DT;
+    if ((pz > 0) !== (s.z > 0)) netClear = Math.min(netClear, s.y - netH(s.x) - BR);
+    pz = s.z;
+    if (s.y <= BR && s.vy < 0) break;
+  }
+  return { dist: (s.x - p0.x)*ux + (s.z - p0.z)*uz, netClear };
+}
+
+/* ---------- match ---------- */
+const FORMATS = {
+  quick:    { sets:1, games:4, label:'1 set to 4 games' },
+  standard: { sets:1, games:6, label:'1 set to 6 games' },
+  full:     { sets:3, games:6, label:'Best of 3 sets' }
+};
+const DIFFS = { easy:{ ai:1.3, win:1.4, you:0.65 }, normal:{ ai:1.0, win:1.15, you:0.78 }, hard:{ ai:0.88, win:0.9, you:0.95 } };
+function makeMatch(p0, p1, opts){
+  const fmt = FORMATS[opts.format] || FORMATS.quick;
+  const M = {
+    t:0, fmt, diff: DIFFS[opts.difficulty] || DIFFS.normal, human: opts.human == null ? 0 : opts.human,
+    players:[], ball:{ x:0, y:1, z:0, vx:0, vy:0, vz:0, spin:0, netted:false, live:false, lastHitter:-1, bounces:0, isServe:false, boxX:1 },
+    sets:[[0,0]], games:[0,0], points:[0,0], tb:false, tbStart:0, setsWon:[0,0],
+    server: Math.random() < 0.5 ? 0 : 1, serveNum:1, state:'ready', stateT:0, msg:'', msgT:0, ev:[], winner:-1,
+    stats:{ aces:[0,0], df:[0,0], winners:[0,0], errors:[0,0], firstIn:[0,0], firstTot:[0,0], pts:[0,0], rally:0, longest:0 },
+    input:{ ax:0, ay:0, net:false }, press:null, serveMeter:0, acc:0, rallyLen:0
+  };
+  [p0, p1].forEach((d, i) => {
+    const side = i === 0 ? 1 : -1;
+    const ai = i !== M.human;
+    const skill = clamp((d.rating - 58)/38, 0.05, 1) ;
+    M.players.push({ i, side, d, name:d.name, short:d.short || d.name.split(' ').slice(-1)[0], rating:d.rating, skill, ai,
+      style: d.style || '', hand: d.hand === 'L' ? -1 : 1,
+      x:0, z: side*(CL + 0.8), vx:0, vz:0, face: -side, plan:null, recover:null, swingT:0, swingKind:'fh', reactT:0, atNet:false,
+      vmax: (4.5 + 1.5*skill) * (ai ? 1 : 1.04), errMul: ai ? M.diff.ai : (M.diff.you || 0.85)*(1.22 - 0.5*skill) });
+  });
+  setupPoint(M);
+  return M;
+}
+function opp(M, P){ return M.players[1 - P.i]; }
+function inTiebreak(M){ return M.tb; }
+function pointsInGame(M){ return M.points[0] + M.points[1]; }
+function currentServer(M){
+  if (!M.tb) return M.server;
+  const n = pointsInGame(M);
+  return (Math.floor((n + 1)/2) % 2 === 0) ? M.tbStart : 1 - M.tbStart;
+}
+function setupPoint(M){
+  const s = currentServer(M), S = M.players[s], R = M.players[1 - s];
+  const deuce = pointsInGame(M) % 2 === 0;
+  const sx = S.side*(deuce ? 1 : -1);
+  M.curServer = s; M.deuce = deuce;
+  S.x = sx*0.75; S.z = S.side*(CL + 0.25); S.vx = S.vz = 0; S.face = -S.side;
+  R.x = -sx*2.6; R.z = R.side*(CL + (M.serveNum === 2 ? 0.2 : 0.9)); R.vx = R.vz = 0; R.face = -R.side;
+  for (const P of M.players){ P.plan = null; P.recover = null; P.swingT = 0; P.atNet = false; }
+  const b = M.ball;
+  Object.assign(b, { x:S.x + 0.3*S.hand*S.side*-1, y:1.0, z:S.z - S.side*0.3, vx:0, vy:0, vz:0, spin:0, netted:false, live:false, lastHitter:-1, bounces:0, isServe:false, boxX:-sx });
+  M.state = 'ready'; M.stateT = S.ai ? rnd(1.0, 1.7) : 0; M.press = null; M.rallyLen = 0; M.toss = null;
+}
+// tennis score text for HUD and umpire
+const PT = ['0','15','30','40'];
+function pointText(M){
+  const [a, b] = M.points;
+  if (M.tb) return [String(a), String(b)];
+  if (a >= 3 && b >= 3){
+    if (a === b) return ['40','40'];
+    return a > b ? ['Ad',''] : ['','Ad'];
+  }
+  return [PT[Math.min(a,3)], PT[Math.min(b,3)]];
+}
+function callText(M){
+  const [a, b] = M.points, s = M.curServer, ps = M.players;
+  if (M.tb){ return a + '–' + b; }
+  if (a >= 3 && b >= 3){
+    if (a === b) return 'Deuce';
+    return 'Advantage ' + ps[a > b ? 0 : 1].short;
+  }
+  const sv = M.points[s], rv = M.points[1 - s];
+  if (sv === rv) return (sv === 0 ? 'Love' : PT[sv]) + ' all';
+  const w = n => n === 0 ? 'love' : PT[n];
+  return (sv === 0 ? 'Love' : PT[sv]) + ' ' + w(rv);
+}
+function awardPoint(M, w, reason){
+  if (M.state === 'point' || M.state === 'over') return;
+  const l = 1 - w;
+  M.stats.pts[w]++;
+  M.stats.longest = Math.max(M.stats.longest, M.rallyLen);
+  if (reason === 'ace') M.stats.aces[w]++;
+  if (reason === 'df') M.stats.df[l]++;
+  if (reason === 'winner') M.stats.winners[w]++;
+  if (reason === 'out' || reason === 'net') M.stats.errors[l]++;
+  M.ball.live = false;
+  M.points[w]++;
+  let gameWon = false, setWon = false;
+  const [a, b] = M.points;
+  if (M.tb){
+    if (M.points[w] >= 7 && M.points[w] - M.points[l] >= 2) gameWon = true;
+  } else if (M.points[w] >= 4 && M.points[w] - M.points[l] >= 2) gameWon = true;
+  let call;
+  if (gameWon){
+    const wasTb = M.tb;
+    M.games[w]++; M.points = [0,0];
+    const G = M.fmt.games;
+    if (wasTb || (M.games[w] >= G && M.games[w] - M.games[l] >= 2)) setWon = true;
+    M.sets[M.sets.length - 1] = M.games.slice();
+    if (wasTb){ M.tb = false; M.server = 1 - M.tbStart; }
+    else M.server = 1 - M.server;
+    if (setWon){
+      M.setsWon[w]++;
+      const need = Math.ceil(M.fmt.sets/2);
+      if (M.setsWon[w] >= need){ M.winner = w; call = 'Game, set and match ' + M.players[w].short; }
+      else { call = 'Game and set ' + M.players[w].short; M.games = [0,0]; M.sets.push([0,0]); }
+    } else {
+      call = 'Game ' + M.players[w].short;
+      if (M.games[0] === G && M.games[1] === G){ M.tb = true; M.tbStart = M.server; call += '. Tiebreak'; }
+    }
+  } else call = callText(M);
+  M.serveNum = 1;
+  M.state = 'point'; M.stateT = M.winner >= 0 ? 2.6 : 1.7;
+  M.last = { w, reason, call, gameWon, setWon };
+  M.ev.push({ t:'point', w, reason, call, gameWon, setWon, match: M.winner >= 0 });
+}
+function fault(M, reason){
+  const s = M.curServer;
+  M.ball.live = false;
+  if (M.serveNum === 1){
+    M.serveNum = 2; M.state = 'fault'; M.stateT = 1.1;
+    M.ev.push({ t:'fault', reason });
+  } else awardPoint(M, 1 - s, 'df');
+}
+
+/* ---------- planning: where and when a player meets the ball ---------- */
+function planIntercept(M, P){
+  const b = M.ball;
+  const traj = predict(b, 3.2);
+  const serve = b.isServe;
+  const nearNet = Math.abs(P.z) < 7.5;
+  let best = null, bestScore = -1e9, last = null;
+  const react = (P.ai ? 0.16 - 0.06*P.skill : 0.06) + (serve ? 0.14 : 0);
+  for (const s of traj){
+    if (s.side !== P.side) continue;
+    if (s.b >= 2) break;
+    const volley = s.b === 0;
+    if (volley && (serve || !nearNet || b.netted)) continue;
+    if (!volley && s.b !== 1) continue;
+    if (s.netted) continue;
+    const yOk = volley ? (s.y > 0.35 && s.y < 2.6) : (s.y > 0.22 && s.y < 1.9);
+    if (!yOk) continue;
+    if (Math.abs(s.z) > CL + 5.5 || Math.abs(s.x) > SW + 5) continue;
+    // the player's right is +x at the near end and -x at the far end
+    const fhSide = (s.x - P.x)*P.side >= 0 ? 1 : -1;   // +1: ball on player's right
+    const kind = fhSide === P.hand ? 'fh' : 'bh';
+    const sx = s.x - fhSide*P.side*0.72, sz = s.z + P.side*0.25;
+    const dist = Math.hypot(sx - P.x, sz - P.z);
+    const tAvail = Math.max(0, s.t - react);
+    const can = dist <= runReach(P, tAvail) + 0.15;
+    const cand = { t: M.t + s.t, dt: s.t, x:s.x, y:s.y, z:s.z, sx, sz, kind, volley, dist };
+    last = cand;
+    if (!can) continue;
+    // prefer comfortable height and not too far behind the baseline
+    const hPen = Math.abs(s.y - (volley ? 1.1 : 0.95));
+    const deep = Math.max(0, Math.abs(s.z) - CL - 1.5);
+    const score = -hPen*2 - deep*0.6 - s.t*0.4 + (volley ? 0.4 : 0);
+    if (score > bestScore){ bestScore = score; best = cand; best.stretch = 0; }
+  }
+  if (!best && last){
+    // cannot get there comfortably: run as far as possible, stretch if close
+    best = last; best.stretch = 1;
+  }
+  P.plan = best;
+  P.reactT = M.t + react;
+  return best;
+}
+// distance a player can cover in time t from a standing start, accelerating at ACC up to vmax
+const ACC = 9.5;
+function runReach(P, t){
+  const v = P.vmax, tAcc = v/ACC;
+  return t <= tAcc ? 0.5*ACC*t*t : 0.5*v*tAcc + v*(t - tAcc);
+}
+function recoverSpot(M, P){
+  const o = opp(M, P);
+  if (P.atNet) return { x: clamp(M.ball.x*0.5, -2.5, 2.5), z: P.side*3.2 };
+  return { x: clamp((M.ball.x + o.x)*0.12, -1.6, 1.6), z: P.side*(CL + 0.9) };
+}
+
+/* ---------- hitting ---------- */
+function shotIntent(M, P){
+  // AI shot selection
+  const o = opp(M, P), b = M.ball, plan = P.plan || {};
+  const st = P.style;
+  const incoming = Math.hypot(b.vx, b.vz);
+  const stretched = plan.stretch || (plan.dist > 3.2 && plan.dt < 0.9);
+  const incomingSp = incoming;
+  const short = Math.abs(b.z) < 6.8 && b.y > 0.7;
+  const oDeep = Math.abs(o.z) > CL - 1;
+  let type = 'topspin', ax = 0, depth = 0.3, power = 0.55;
+  const away = -sgn(o.x || (Math.random() - 0.5));
+  if (plan.volley){ type = b.y > 1.9 ? 'smash' : 'volley'; ax = away*rnd(0.5, 0.95); depth = rnd(-0.2, 0.6); power = 0.7; }
+  else if (stretched){ type = Math.random() < 0.55 ? 'slice' : (Math.random() < 0.5 ? 'lob' : 'topspin'); ax = rnd(-0.3, 0.3); depth = 0.6; power = 0.35; }
+  else if (short && Math.random() < 0.5 + 0.3*P.skill){
+    if (st.includes('drop') && oDeep && Math.random() < 0.35){ type = 'drop'; ax = rnd(-0.6, 0.6); depth = -1; power = 0.3; }
+    else { type = Math.random() < 0.55 ? 'flat' : 'topspin'; ax = away*rnd(0.6, 1); depth = rnd(0.2, 0.8); power = rnd(0.7, 1); if (st.includes('net') || Math.random() < 0.25) P.atNet = true; }
+  } else if (o.atNet && Math.random() < 0.6){ type = Math.random() < 0.6 ? 'topspin' : 'lob'; ax = type === 'lob' ? rnd(-0.4,0.4) : away*rnd(0.7, 1); depth = type === 'lob' ? 1 : -0.4; power = 0.65; }
+  else {
+    const cross = -sgn(b.x || 1);   // rally crosscourt by default
+    ax = Math.random() < 0.65 ? cross*rnd(0.4, 0.9) : -cross*rnd(0.3, 0.8);
+    depth = rnd(0.2, 0.85);
+    power = rnd(0.45, 0.75) + (st.includes('power') ? 0.15 : 0) - (st.includes('defense') ? 0.08 : 0);
+    if (st.includes('drop') && oDeep && Math.random() < 0.08){ type = 'drop'; depth = -1; power = 0.3; }
+    else if (Math.random() < 0.15 + (st.includes('slice') ? 0.2 : 0)) type = 'slice';
+    else if (Math.random() < 0.12*P.skill + (st.includes('power') ? 0.1 : 0)) type = 'flat';
+  }
+  if (incoming > 30 && type === 'flat') type = 'topspin';
+  const press_ = Math.min(0.45, Math.max(0, plan.dist - 1.5)*0.09) + Math.max(0, incoming - 24)*(M.rallyLen === 0 ? 0.03 : 0.014) + (b.y < 0.5 ? 0.12 : 0);
+  const q = clamp(0.9 - (plan.stretch ? 0.4 : 0) - press_*(1.2 - 0.5*P.skill) + gauss()*0.06, 0.2, 1);
+  return { type, ax, depth, power: clamp(power, 0.1, 1), q, offset: 0 };
+}
+const SHOT = {
+  topspin: { v:[22, 9], spin: 1.0, risk:1.0, clear:0.45 },
+  flat:    { v:[28, 11], spin: 0.25, risk:1.35, clear:0.15 },
+  slice:   { v:[17, 5], spin:-0.9, risk:0.9, clear:0.2 },
+  lob:     { v:[11, 3], spin: 0.6, risk:0.85, clear:2.2 },
+  drop:    { v:[7.5, 2], spin:-1.0, risk:1.25, clear:0.15 },
+  volley:  { v:[17, 6], spin:-0.35, risk:0.95, clear:0.1 },
+  smash:   { v:[30, 8], spin: 0.1, risk:1.1, clear:0.05 }
+};
+function hitBall(M, P, it){
+  const b = M.ball, S = SHOT[it.type] || SHOT.topspin, oSide = -P.side;
+  const incoming = Math.hypot(b.vx, b.vz);
+  // target
+  let tDist;
+  if (it.type === 'drop') tDist = rnd(1.6, 3.2);
+  else if (it.type === 'lob') tDist = 9.6 + it.depth*0.8;
+  else if (it.type === 'volley' || it.type === 'smash') tDist = 6.5 + it.depth*2.5;
+  else tDist = it.depth >= 0 ? 8.2 + it.depth*2.7 : 8.2 + it.depth*2.8;
+  let tx = clamp(it.ax, -1, 1)*3.35;
+  // errors
+  const skill = P.skill;
+  const timingPull = it.offset ? it.offset/T_MAX : 0;
+  let sigma = ((1.0 + (1 - skill)*1.05) * (1.6 - it.q) * (0.65 + 0.75*it.power) * S.risk + Math.max(0, incoming - 22)*0.035 + (b.y < 0.4 ? 0.35 : 0)) * P.errMul;
+  if (Math.random() < (0.04 + (1 - skill)*0.09 + (1 - it.q)*0.12) * P.errMul) sigma *= 2.4;
+  tx += gauss()*sigma + timingPull*2.6*P.hand*-P.side*-1;
+  tDist += gauss()*sigma*1.15 + (it.offset > 0 ? Math.abs(timingPull)*0.8 : 0);
+  const tz = oSide*tDist;
+  const vh = (S.v[0] + S.v[1]*it.power*(0.7 + 0.3*it.q)) * (0.9 + 0.18*skill);
+  const p0 = { x:b.x, y:Math.max(b.y, 0.2), z:b.z };
+  const sol = solveShot(p0, tx, tz, vh, S.spin, S.clear*(0.6 + 0.4*it.q));
+  sol.vy += gauss()*sigma*0.42;
+  b.vx = sol.vx; b.vy = sol.vy; b.vz = sol.vz; b.spin = sol.spin; b.y = p0.y;
+  b.netted = false; b.lastHitter = P.i; b.bounces = 0; b.isServe = false; b.live = true;
+  P.swingT = 0.42; P.swingKind = it.type === 'smash' ? 'smash' : (P.plan ? P.plan.kind : 'fh');
+  P.plan = null; P.recover = recoverSpot(M, P);
+  if (it.type === 'volley' || it.type === 'smash') P.atNet = true;
+  M.rallyLen++;
+  M.ev.push({ t:'hit', p:P.i, type:it.type, q:it.q, offset:it.offset, speed: Math.hypot(sol.vx, sol.vy, sol.vz) });
+  const O = opp(M, P);
+  O.plan = null;
+  planIntercept(M, O);
+}
+function serveBall(M, P, power, q, type, aim){
+  const b = M.ball, S = P;
+  const boxX = b.boxX, oSide = -P.side;
+  const second = M.serveNum === 2;
+  type = type || (second ? 'kick' : 'flat');
+  const skill = P.skill, big = P.style.includes('serve') ? 1 : 0;
+  // aim: -1 = wide, +1 = T (down the middle); 0 = body
+  const a = clamp(aim, -1, 1);
+  let tx = boxX*(2.1 - a*1.55);
+  let tDist = 5.75 + (type === 'kick' ? -0.4 : 0);
+  const pw = clamp(power, 0.1, 1);
+  const sig = (0.42 + (1 - skill)*0.5 + pw*pw*0.9*(type === 'flat' ? 1.45 : 0.9) + (1 - q)*1.1 - big*0.1) * P.errMul * (second ? 0.86 : 1);
+  tx += gauss()*sig; tDist += gauss()*sig*0.9;
+  const base = type === 'flat' ? 40 + 14*pw : type === 'slice' ? 34 + 10*pw : 27 + 8*pw;
+  const vh = base * (0.88 + 0.16*skill + 0.04*big);
+  const spin = type === 'flat' ? 0.15 : type === 'slice' ? -0.3 : 1.2;
+  const p0 = { x:b.x, y:b.y, z:b.z };
+  const sol = solveShot(p0, tx, oSide*tDist, vh, spin, type === 'flat' ? 0.06 : 0.25);
+  sol.vy += gauss()*sig*0.2;
+  Object.assign(b, { vx:sol.vx, vy:sol.vy, vz:sol.vz, spin:sol.spin, netted:false, lastHitter:P.i, bounces:0, isServe:true, live:true });
+  P.swingT = 0.5; P.swingKind = 'serve';
+  if (M.serveNum === 1) M.stats.firstTot[P.i]++;
+  M.state = 'rally';
+  M.ev.push({ t:'serve', p:P.i, speed: Math.hypot(sol.vx, sol.vy, sol.vz), second });
+  const R = opp(M, P);
+  planIntercept(M, R);
+  P.recover = { x: P.x*0.4, z: P.side*(CL + 0.6) };
+}
+
+/* ---------- human input ---------- */
+function humanPress(M, type){
+  const P = M.players[M.human];
+  if (P.ai) return 'n/a';
+  if (M.state === 'ready' && M.curServer === P.i){ startToss(M); return 'toss'; }
+  if (M.state === 'toss' && M.curServer === P.i){
+    const tt = M.t - M.toss.t0;
+    const h = M.ball.y;
+    const q = clamp(1 - Math.abs(h - 2.75)/1.2, 0.2, 1);
+    const pw = M.serveMeter;
+    const kinds = { flat:'flat', topspin:'kick', slice:'slice', lob:'kick' };
+    serveBall(M, P, pw, q, kinds[type] || 'flat', M.input.ax*(P.side));
+    return 'serve';
+  }
+  if (M.state !== 'rally') return 'n/a';
+  const plan = P.plan;
+  if (!plan || M.ball.lastHitter === P.i){ return 'none'; }
+  const off = M.t - plan.t;
+  if (off < -0.65) return 'early';
+  if (M.press) return 'dup';
+  M.press = { t: M.t, type, ax: M.input.ax, ay: M.input.ay };
+  return 'ok';
+}
+function startToss(M){
+  const S = M.players[M.curServer];
+  M.state = 'toss'; M.toss = { t0: M.t };
+  const b = M.ball;
+  b.x = S.x + 0.25*S.hand*-S.side*-1; b.z = S.z - S.side*0.35; b.y = 1.5; b.vy = 6.2; b.vx = 0; b.vz = 0;
+  M.ev.push({ t:'toss', p:S.i });
+}
+function humanIntent(M, P, press){
+  const off = press.t - P.plan.t;
+  const eff = Math.abs(off) / (M.diff.win || 1);
+  const q = clamp(1 - Math.pow(eff/T_MAX, 1.4), 0.08, 1);
+  let type = press.type;
+  // aim: ax from stick (screen right = +x); ay up (negative) = deep
+  const ax = clamp(press.ax*-P.side*-1, -1, 1) * (P.side > 0 ? 1 : -1) ;
+  let depth = clamp(-press.ay, -1, 1);
+  if (type === 'slice' && depth < -0.6) type = 'drop';
+  if (P.plan.volley) type = M.ball.y > 1.9 && type !== 'slice' ? 'smash' : 'volley';
+  const aimX = Math.abs(press.ax) > 0.2 ? clamp(press.ax, -1, 1) : -sgn(opp(M, P).x || 0.3)*0.55;
+  const power = type === 'flat' ? 0.85 : type === 'topspin' ? 0.62 : type === 'lob' ? 0.5 : 0.45;
+  return { type, ax: aimX * (P.side > 0 ? 1 : -1) * (P.side > 0 ? 1 : 1), depth: Math.abs(press.ay) > 0.2 ? depth : 0.35, power, q: q*(P.plan.stretch ? 0.6 : 1), offset: off, grade: eff <= T_PERFECT ? 'perfect' : eff <= T_GOOD ? 'good' : eff <= T_OK ? 'ok' : 'bad' };
+}
+
+/* ---------- movement ---------- */
+function movePlayer(M, P, dt){
+  let tx, tz, urgent = false;
+  if (M.state === 'rally' && P.plan && M.ball.lastHitter !== P.i && M.t >= P.reactT){ tx = P.plan.sx; tz = P.plan.sz; urgent = true; }
+  else if (M.state === 'rally' && P.recover){ tx = P.recover.x; tz = P.recover.z; }
+  else { tx = P.x; tz = P.z; }
+  if (!P.ai && M.state === 'rally' && M.ball.lastHitter === P.i){
+    if (M.input.net && !P.atNet) P.atNet = true;
+    if (!M.input.net && P.atNet) P.atNet = false;
+    P.recover = recoverSpot(M, P);
+    tx = P.recover.x; tz = P.recover.z;
+  }
+  const dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
+  const vmax = P.vmax*(urgent ? 1 : 0.65);
+  const want = d > 0.05 ? Math.min(vmax, d*4) : 0;
+  const wx = d > 0.05 ? dx/d*want : 0, wz = d > 0.05 ? dz/d*want : 0;
+  const a = ACC*dt, ex = wx - P.vx, ez = wz - P.vz, e = Math.hypot(ex, ez);
+  if (e <= a){ P.vx = wx; P.vz = wz; } else { P.vx += ex/e*a; P.vz += ez/e*a; }
+  P.x += P.vx*dt; P.z += P.vz*dt;
+  P.z = P.side > 0 ? clamp(P.z, 0.6, CL + 6) : clamp(P.z, -CL - 6, -0.6);
+  P.x = clamp(P.x, -SW - 4.5, SW + 4.5);
+  P.swingT = Math.max(0, P.swingT - dt);
+  P.phase = (P.phase || 0) + dt*(2 + Math.hypot(P.vx, P.vz)*1.6);
+}
+
+/* ---------- main step ---------- */
+function step(M, dtFrame){
+  M.acc += dtFrame;
+  while (M.acc >= PHYS_DT){ M.acc -= PHYS_DT; tick(M, PHYS_DT); }
+}
+function tick(M, dt){
+  M.t += dt;
+  if (M.msgT > 0) M.msgT -= dt;
+  const b = M.ball;
+  for (const P of M.players) movePlayer(M, P, dt);
+  if (M.state === 'over') return;
+  if (M.state === 'point' || M.state === 'fault'){
+    M.stateT -= dt;
+    if (b.live || b.y > BR + 0.001 || Math.abs(b.vy) > 0.01) ballStep(b, dt, null);
+    if (M.stateT <= 0){
+      if (M.state === 'point' && M.winner >= 0){ M.state = 'over'; M.ev.push({ t:'over', w:M.winner }); return; }
+      setupPoint(M);
+    }
+    return;
+  }
+  const S = M.players[M.curServer];
+  if (M.state === 'ready'){
+    const R = opp(M, S);
+    b.x = S.x + 0.3*S.hand; b.z = S.z - S.side*0.3; b.y = 1.0;
+    if (S.ai){ M.stateT -= dt; if (M.stateT <= 0) startToss(M); }
+    return;
+  }
+  if (M.state === 'toss'){
+    b.vy -= GRAV*dt; b.y += b.vy*dt;
+    const tt = M.t - M.toss.t0;
+    M.serveMeter = Math.abs(Math.sin(tt*Math.PI/1.15));
+    if (S.ai){
+      if (!M.toss.aiAt) M.toss.aiAt = rnd(0.55, 0.72);
+      if (tt >= M.toss.aiAt){
+        const second = M.serveNum === 2, big = S.style.includes('serve');
+        const type = second ? 'kick' : (Math.random() < 0.65 ? 'flat' : 'slice');
+        const pw = second ? rnd(0.45, 0.65) : rnd(0.7, 0.95) + (big ? 0.05 : 0);
+        serveBall(M, S, pw, rnd(0.82, 0.98), type, rnd(-1, 1));
+      }
+    } else if (b.y < 1.2 && b.vy < 0){
+      setupPoint(M); M.ev.push({ t:'retoss' });
+    }
+    return;
+  }
+  // rally
+  const prevBounces = b.bounces;
+  const ev = [];
+  ballStep(b, dt, ev);
+  for (const e of ev){
+    if (e.t === 'net'){ M.ev.push({ t:'netball' }); }
+    if (e.t === 'cord') M.ev.push({ t:'cord' });
+    if (e.t === 'bounce') onBounce(M, e);
+    if (M.state !== 'rally') return;
+  }
+  if (Math.abs(b.z) > 40 || Math.abs(b.x) > 30){ const h = b.lastHitter; if (b.bounces === 0) awardPoint(M, 1 - h, 'out'); else awardPoint(M, h, 'winner'); return; }
+  // hitting
+  for (const P of M.players){
+    if (b.lastHitter === P.i || !P.plan) continue;
+    if (b.isServe && b.bounces === 0) continue;
+    const plan = P.plan;
+    const reach = Math.hypot(b.x - P.x, b.z - P.z);
+    const hOk = b.y > 0.12 && b.y < (plan.volley ? 2.9 : 2.3);
+    if (P.ai){
+      if (M.t >= plan.t - 0.004 && reach < (plan.stretch ? 1.75 : 1.6) && hOk){
+        const it = shotIntent(M, P);
+        if (plan.stretch) it.q *= 0.55;
+        hitBall(M, P, it); return;
+      }
+    } else {
+      const pr = M.press;
+      if (pr && M.t >= Math.max(plan.t, pr.t) - 0.004){
+        if (reach < 1.85 && hOk){
+          const it = humanIntent(M, P, pr);
+          M.press = null; M.lastGrade = it.grade;
+          M.ev.push({ t:'grade', grade:it.grade, offset:it.offset });
+          hitBall(M, P, it); return;
+        }
+        if (M.t > plan.t + T_MAX){ M.press = null; M.ev.push({ t:'whiff' }); }
+      }
+      if (M.press && M.t > plan.t + T_MAX){ M.press = null; M.ev.push({ t:'whiff' }); }
+    }
+  }
+}
+function onBounce(M, e){
+  const b = M.ball, h = b.lastHitter, H = M.players[h], sideB = e.z > 0 ? 1 : -1;
+  M.ev.push({ t:'bounce', x:e.x, z:e.z, out: Math.abs(e.x) > SW + BR || Math.abs(e.z) > CL + BR });
+  if (b.isServe){
+    if (b.bounces === 0){
+      const inBox = sideB !== H.side && e.x*b.boxX >= -BR && Math.abs(e.x) <= SW + BR && Math.abs(e.z) <= SL + BR && !b.netted;
+      if (!inBox){ fault(M, b.netted ? 'net' : 'out'); return; }
+      if (M.serveNum === 1) M.stats.firstIn[h]++;
+      b.isServe = false; b.bounces = 1; b.serveIn = true;
+      return;
+    }
+  }
+  if (b.bounces === 0){
+    if (sideB === H.side || b.netted){ awardPoint(M, 1 - h, 'net'); return; }
+    const inside = Math.abs(e.x) <= SW + BR && Math.abs(e.z) <= CL + BR;
+    if (!inside){ M.ev.push({ t:'outcall', x:e.x, z:e.z }); awardPoint(M, 1 - h, 'out'); return; }
+    b.bounces = 1;
+    return;
+  }
+  // second bounce: the receiver did not get it back
+  const wasServe = b.serveIn && M.rallyLen === 0;
+  awardPoint(M, h, wasServe ? 'ace' : 'winner');
+}
+/*LOGIC-END*/
+/*DATA-START*/
+// Real top 20s: singles rankings of 9 November 2026 (points as published that week).
+// Ratings and play styles are this game's own estimates. '' country = playing under a neutral flag.
+const REAL = {
+  atp: [
+    ['Alexander Zverev','GER',9550,'serve','R'],['Jannik Sinner','ITA',9450,'power','R'],['Carlos Alcaraz','ESP',6100,'power drop net','R'],
+    ['Ben Shelton','USA',4530,'serve power','L'],['Daniil Medvedev','',3860,'defense','R'],['Flavio Cobolli','ITA',3690,'power','R'],
+    ['Arthur Fils','FRA',3525,'power','R'],['Frances Tiafoe','USA',3430,'net','R'],['Alex de Minaur','AUS',3410,'defense','R'],
+    ['Rafael Jódar','ESP',3209,'power','R'],['Novak Djokovic','SRB',3140,'defense','R'],['Taylor Fritz','USA',3095,'serve','R'],
+    ['Félix Auger-Aliassime','CAN',2875,'serve','R'],['Tommy Paul','USA',2775,'defense','R'],['Jiří Lehečka','CZE',2580,'power','R'],
+    ['Jakub Menšík','CZE',2545,'serve','R'],['Alejandro Davidovich Fokina','ESP',2510,'drop','R'],['Brandon Nakashima','USA',2375,'serve','R'],
+    ['Learner Tien','USA',2345,'defense','L'],['Francisco Cerúndolo','ARG',2260,'power','R']
+  ],
+  wta: [
+    ['Elena Rybakina','KAZ',8099,'serve power','R'],['Aryna Sabalenka','',6485,'power serve','R'],['Mirra Andreeva','',6306,'drop','R'],
+    ['Coco Gauff','USA',5763,'defense','R'],['Jessica Pegula','USA',5760,'defense','R'],['Elina Svitolina','UKR',5121,'defense','R'],
+    ['Karolína Muchová','CZE',4665,'drop net slice','R'],['Linda Nosková','CZE',4343,'power','R'],['Iga Świątek','POL',4188,'power','R'],
+    ['Marta Kostyuk','UKR',3910,'power','R'],['Diana Shnaider','',3238,'','L'],['Maja Chwalińska','POL',3016,'slice','L'],
+    ['Iva Jovic','USA',2941,'','R'],['Elise Mertens','BEL',2540,'slice','R'],['Sorana Cîrstea','ROU',2386,'power','R'],
+    ['Naomi Osaka','JPN',2315,'serve power','R'],['Alexandra Eala','PHI',2289,'','L'],['Leylah Fernandez','CAN',2201,'defense','L'],
+    ['Belinda Bencic','SUI',2168,'','R'],['Victoria Mboko','CAN',2143,'power','R']
+  ]
+};
+const AI_FIRST = { atp:['Marek','Tomás','Ilias','Kenji','Rui','Bastien','Lukas','Diego','Noah','Arjun','Emre','Viktor','Hugo','Mateo','Oskar','Ryo','Santiago','Felipe','Leon','Jonas'],
+                   wta:['Lena','Sofia','Mai','Ines','Clara','Yara','Nadia','Elif','Hana','Bianca','Luisa','Freya','Amara','Zoe','Marta','Ivy','Noor','Aiko','Elena','Paula'] };
+const AI_LAST = ['Varga','Okonkwo','Lindholm','Moreau','Kaminski','Haddad','Sato','Rinaldi','Novak','Castell','Brenner','Duarte','Ferro','Hallström','Oyelaran','Petit','Quintana','Sørensen','Takeda','Vidmar','Weller','Zamora','Arcos','Belanger'];
+const AI_CC = ['ESP','FRA','GER','ITA','ARG','BRA','JPN','AUS','CAN','SWE','NED','POL','CZE','GBR','USA','CRO','POR','CHI','NOR','SUI'];
+function seeded(seed){ let s = seed >>> 0; return () => { s = (s*1664525 + 1013904223) >>> 0; return s/4294967296; }; }
+function buildBoard(tour){
+  const real = REAL[tour].map(([name, cc, pts, style, hand], i) => ({ id: tour + '-r' + i, name, cc, pts, real:true, style, hand, rating: Math.round((93 - i*0.45)*10)/10 }));
+  const r = seeded(tour === 'atp' ? 1729 : 4104), used = new Set();
+  const ai = [];
+  for (let i = 0; i < 20; i++){
+    let name;
+    do { name = AI_FIRST[tour][Math.floor(r()*20)] + ' ' + AI_LAST[Math.floor(r()*AI_LAST.length)]; } while (used.has(name));
+    used.add(name);
+    const pts = Math.round((2050 - i*101 - r()*40)/5)*5;
+    ai.push({ id: tour + '-a' + i, name, cc: AI_CC[Math.floor(r()*AI_CC.length)], pts: Math.max(60, pts), real:false, style: ['','power','defense','slice','serve','drop'][Math.floor(r()*6)], hand: r() < 0.15 ? 'L' : 'R', rating: Math.round((82 - i*1.0 + r()*1.5)*10)/10 });
+  }
+  return real.concat(ai);
+}
+function shortName(n){ const parts = n.split(' '); return parts.length > 1 ? parts.slice(1).join(' ') : n; }
+function rankList(board, me){
+  const all = board.concat(me ? [{ id:'me', name: me.name, cc: me.cc || '', pts: me.points, real:false, me:true, rating: me.level }] : []);
+  return all.sort((a, b) => b.pts - a.pts || (a.me ? 1 : 0) - (b.me ? 1 : 0));
+}
+function myLevel(career){ return Math.min(92, 74 + career.wins*0.5); }
+/*DATA-END*/
+/*RENDER-START*/
+function cnv(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function tex(c){ const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
+function lam(c){ return new THREE.MeshLambertMaterial({ color: c }); }
+const AREA_W = 22, AREA_L = 40;
+function courtTexture(R){
+  const s = 2048/AREA_L, W = Math.round(AREA_W*s), H = 2048;
+  const c = cnv(W, H), g = c.getContext('2d');
+  const X = x => (x + AREA_W/2)*s, Z = z => (z + AREA_L/2)*s;
+  g.fillStyle = '#2d6a55'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#2f5aa3'; g.fillRect(X(-DW - 0.6), Z(-CL - 0.9), (2*DW + 1.2)*s, (2*CL + 1.8)*s);
+  for (let i = 0; i < 9000; i++){ g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.035)' : 'rgba(255,255,255,0.03)'; g.fillRect(Math.random()*W, Math.random()*H, 2, 2); }
+  g.fillStyle = '#f4f6f8';
+  const line = (x0, z0, x1, z1, w) => { const ww = (w || 0.05)*s; if (x0 === x1) g.fillRect(X(x0) - ww/2, Z(Math.min(z0, z1)), ww, Math.abs(z1 - z0)*s); else g.fillRect(X(Math.min(x0, x1)), Z(z0) - ww/2, Math.abs(x1 - x0)*s, ww); };
+  line(-DW, -CL, DW, -CL, 0.1); line(-DW, CL, DW, CL, 0.1);
+  line(-DW, -CL, -DW, CL); line(DW, -CL, DW, CL);
+  line(-SW, -CL, -SW, CL); line(SW, -CL, SW, CL);
+  line(-SW, -SL, SW, -SL); line(-SW, SL, SW, SL);
+  line(0, -SL, 0, SL);
+  line(0, -CL, 0, -CL + 0.15, 0.05); line(0, CL - 0.15, 0, CL, 0.05);
+  const t = tex(c); t.anisotropy = Math.min(8, R.renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+function netTexture(){
+  const c = cnv(512, 64), g = c.getContext('2d');
+  g.clearRect(0, 0, 512, 64); g.strokeStyle = 'rgba(20,24,30,0.85)'; g.lineWidth = 1.2;
+  for (let x = 0; x <= 512; x += 6){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 64); g.stroke(); }
+  for (let y = 0; y <= 64; y += 6){ g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); return t;
+}
+function boardTexture(text, bg, fg){
+  const c = cnv(1024, 64), g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 1024, 64); g.fillStyle = fg; g.font = '700 36px "Saira Semi Condensed", Arial, sans-serif'; g.textBaseline = 'middle';
+  let x = 24; while (x < 1024){ g.fillText(text, x, 34); x += g.measureText(text).width + 90; }
+  const t = tex(c); t.wrapS = THREE.RepeatWrapping; return t;
+}
+function blobTex(){
+  const c = cnv(64, 64), g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+  gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+function initRender(canvas){
+  const R = {};
+  R.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  R.renderer.outputEncoding = THREE.sRGBEncoding;
+  const S = R.scene = new THREE.Scene();
+  S.background = new THREE.Color('#9cc7ea'); S.fog = new THREE.Fog('#9cc7ea', 90, 220);
+  R.camera = new THREE.PerspectiveCamera(40, 1, 0.3, 400);
+  S.add(new THREE.HemisphereLight(0xeaf3ff, 0x40603a, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff3dd, 0.95); sun.position.set(-25, 60, 18); S.add(sun);
+  S.add(new THREE.AmbientLight(0xffffff, 0.15));
+  // court
+  const court = new THREE.Mesh(new THREE.PlaneGeometry(AREA_W, AREA_L), new THREE.MeshLambertMaterial({ map: courtTexture(R) }));
+  court.rotation.x = -Math.PI/2; S.add(court);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(90, 110), lam(0x24543f)); apron.rotation.x = -Math.PI/2; apron.position.y = -0.02; S.add(apron);
+  // net with sag
+  const segs = 32, ng = new THREE.PlaneGeometry(NET_HALF*2, 1, segs, 1), pos = ng.attributes.position;
+  for (let i = 0; i < pos.count; i++){ const x = pos.getX(i), top = pos.getY(i) > 0; pos.setY(i, top ? netH(x) : 0.02); }
+  pos.needsUpdate = true;
+  const net = new THREE.Mesh(ng, new THREE.MeshBasicMaterial({ map: netTexture(), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  S.add(net);
+  const bandPts = []; for (let i = 0; i <= segs; i++){ const x = -NET_HALF + i*(NET_HALF*2/segs); bandPts.push(new THREE.Vector3(x, netH(x) - 0.03, 0)); }
+  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bandPts), 40, 0.035, 6, false), lam(0xf4f6f8)); S.add(band);
+  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, NET_C, 0.02), lam(0xf4f6f8)); strap.position.set(0, NET_C/2, 0); S.add(strap);
+  for (const x of [-NET_HALF, NET_HALF]){ const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, NET_P + 0.05, 10), lam(0x1f3b2c)); p.position.set(x, (NET_P + 0.05)/2, 0); S.add(p); }
+  // boards and stands
+  const bt = boardTexture('TENNIS MASTERS', '#14213d', '#ffffff'); bt.repeat.set(2, 1);
+  const bt2 = boardTexture('TENNIS MASTERS    WORLD TOUR', '#2f5aa3', '#ffffff'); bt2.repeat.set(1.2, 1);
+  for (const [x, z, len, ry, t] of [[0, -AREA_L/2 + 0.4, 21, 0, bt], [0, AREA_L/2 - 0.4, 21, Math.PI, bt], [-AREA_W/2 + 0.4, 0, 39, Math.PI/2, bt2], [AREA_W/2 - 0.4, 0, 39, -Math.PI/2, bt2]]){
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.0), new THREE.MeshBasicMaterial({ map: t })); b.position.set(x, 0.5, z); b.rotation.y = ry; S.add(b);
+  }
+  const seats = [], standMat = lam(0x2a2f38), stepMat = lam(0x343a46);
+  function stand(cx, cz, length, rows, ry, start){
+    const g = new THREE.Group();
+    for (let r = 0; r < rows; r++){
+      const st = new THREE.Mesh(new THREE.BoxGeometry(length, 0.5*(r + 1), 0.85), r % 2 ? standMat : stepMat); st.position.set(0, 0.25*(r + 1), start + r*0.85); g.add(st);
+      for (let x = -length/2 + 0.5; x < length/2 - 0.4; x += 0.62) if (Math.random() < 0.9) seats.push({ g, x: x + (Math.random() - 0.5)*0.1, y: 0.5*(r + 1) + 0.35, z: start + r*0.85 });
+    }
+    g.position.set(cx, 0, cz); g.rotation.y = ry; S.add(g);
+  }
+  stand(0, -AREA_L/2, 30, 14, Math.PI, 1.2); stand(0, AREA_L/2, 30, 6, 0, 2.5);
+  stand(-AREA_W/2, 0, 44, 12, -Math.PI/2, 1.2); stand(AREA_W/2, 0, 44, 12, Math.PI/2, 1.2);
+  S.updateMatrixWorld(true);
+  const crowd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.7, 0.3), new THREE.MeshLambertMaterial({ color: 0xffffff }), seats.length);
+  const m = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
+  const pal = ['#f2f3f5','#d42a24','#1f6feb','#e8b84a','#2a2e36','#7ec8f2','#ef8f5a','#9aa1ad'];
+  R.crowdBase = [];
+  seats.forEach((st, i) => {
+    v.set(st.x, st.y, st.z).applyMatrix4(st.g.matrixWorld); q.setFromEuler(new THREE.Euler(0, st.g.rotation.y, 0));
+    sc.set(1, 0.85 + Math.random()*0.3, 1); m.compose(v, q, sc); crowd.setMatrixAt(i, m);
+    R.crowdBase.push({ p: v.clone(), q: q.clone(), s: sc.y, ph: Math.random()*6 });
+    col.set(pal[Math.floor(Math.random()*pal.length)]).multiplyScalar(0.6 + Math.random()*0.4); crowd.setColorAt(i, col);
+  });
+  crowd.instanceMatrix.needsUpdate = true; if (crowd.instanceColor) crowd.instanceColor.needsUpdate = true;
+  S.add(crowd); R.crowd = crowd;
+  // umpire chair and umpire
+  const chair = new THREE.Group();
+  const leg = new THREE.CylinderGeometry(0.04, 0.04, 1.9, 6), legMat = lam(0x1f3b2c);
+  for (const [dx, dz] of [[-0.3,-0.3],[0.3,-0.3],[-0.3,0.3],[0.3,0.3]]){ const l = new THREE.Mesh(leg, legMat); l.position.set(dx, 0.95, dz); chair.add(l); }
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), legMat); seat.position.y = 1.95; chair.add(seat);
+  chair.position.set(NET_HALF + 1.4, 0, 0); S.add(chair);
+  R.umpire = makeFigure(R, { shirt:'#14213d', shorts:'#2a2e36', skin:'#c68a5d' }, false);
+  R.umpire.root.position.set(NET_HALF + 1.4, 1.42, 0); R.umpire.root.rotation.y = -Math.PI/2; R.umpire.root.scale.setScalar(0.95);
+  R.umpire.lLeg.rotation.x = R.umpire.rLeg.rotation.x = -1.4;
+  // scoreboard
+  const sbC = cnv(1024, 256); R.sb = { c: sbC, g: sbC.getContext('2d'), t: tex(sbC), key:'' };
+  const sbM = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: R.sb.t })); sbM.position.set(0, 11.5, -AREA_L/2 - 9); S.add(sbM);
+  // ball, shadow, trail
+  R.blob = new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false });
+  R.blobGeo = new THREE.CircleGeometry(0.5, 18); R.blobGeo.rotateX(-Math.PI/2);
+  R.ball = new THREE.Mesh(new THREE.SphereGeometry(BR*1.9, 16, 12), new THREE.MeshLambertMaterial({ color: 0xd8f12a, emissive: 0x334400 }));
+  S.add(R.ball);
+  R.ballShadow = new THREE.Mesh(R.blobGeo, R.blob); R.ballShadow.scale.setScalar(0.18); S.add(R.ballShadow);
+  R.trailN = 14; R.trailPos = new Float32Array(R.trailN*3);
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(R.trailPos, 3));
+  R.trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0xeaff6a, transparent: true, opacity: 0.55 })); R.trail.frustumCulled = false; S.add(R.trail);
+  // aim marker
+  R.aim = new THREE.Mesh(new THREE.RingGeometry(0.38, 0.5, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }));
+  R.aim.rotation.x = -Math.PI/2; R.aim.position.y = 0.02; S.add(R.aim);
+  R.mark = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, depthWrite: false }));
+  R.mark.rotation.x = -Math.PI/2; R.mark.position.y = 0.015; S.add(R.mark);
+  R.camPos = new THREE.Vector3(0, 6.6, 21.5); R.look = new THREE.Vector3(0, 0, -2.5);
+  return R;
+}
+const SKIN = ['#f1c9a5','#e0ac82','#c68a5d','#a06a42','#7a4c2e'];
+function makeFigure(R, kit, racket, hand){
+  const shirt = lam(kit.shirt), shorts = lam(kit.shorts), skin = lam(kit.skin || SKIN[Math.floor(Math.random()*SKIN.length)]);
+  const white = lam(0xf4f6f8), hair = lam(kit.hair || '#2a1d14');
+  const root = new THREE.Group(); root.rotation.order = 'YXZ';
+  const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.26, 10), kit.skirt ? shirt : shorts); sh.scale.z = 0.7; hips.add(sh);
+  function leg(x){
+    const g = new THREE.Group(); g.position.set(x, -0.08, 0);
+    const th = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.062, 0.42, 8), skin); th.position.y = -0.21; g.add(th);
+    const knee = new THREE.Group(); knee.position.y = -0.42; g.add(knee);
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.045, 0.4, 8), skin); shin.position.y = -0.2; knee.add(shin);
+    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.1, 8), white); sock.position.y = -0.38; knee.add(sock);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.26), white); shoe.position.set(0, -0.45, 0.05); knee.add(shoe);
+    hips.add(g); return { g, knee };
+  }
+  const L_ = leg(-0.095), R_ = leg(0.095);
+  const torso = new THREE.Group(); torso.position.y = 0.1; hips.add(torso);
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.54, 12), shirt); chest.scale.z = 0.62; chest.position.y = 0.28; torso.add(chest);
+  function arm(x){
+    const g = new THREE.Group(); g.position.set(x, 0.5, 0);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.046, 0.3, 8), skin); up.position.y = -0.15; g.add(up);
+    const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.058, 0.14, 8), shirt); sl.position.y = -0.05; g.add(sl);
+    const el = new THREE.Group(); el.position.y = -0.3; g.add(el);
+    const fo = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.27, 8), skin); fo.position.y = -0.135; el.add(fo);
+    const hd = new THREE.Group(); hd.position.y = -0.29; el.add(hd);
+    torso.add(g); return { g, el, hd };
+  }
+  const lA = arm(-0.25), rA = arm(0.25);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.08, 8), skin); neck.position.y = 0.6; torso.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), skin); head.scale.set(0.92, 1.1, 1); head.position.y = 0.74; torso.add(head);
+  const hr = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 8, 0, Math.PI*2, 0, Math.PI*(kit.long ? 0.75 : 0.5)), hair); hr.position.set(0, 0.77, -0.01); torso.add(hr);
+  if (kit.long){ const pony = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.02, 0.26, 6), hair); pony.position.set(0, 0.66, -0.13); pony.rotation.x = 0.4; torso.add(pony); }
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.122, 0.035, 14, 1, true), white); band.position.y = 0.8; torso.add(band);
+  let rk = null;
+  const playArm = hand === 'L' ? lA : rA;
+  if (racket){
+    rk = new THREE.Group();
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.28, 6), lam(0x15171b)); handle.position.y = -0.1; rk.add(handle);
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.012, 6, 24), lam(kit.racket || 0xd42a24)); frame.scale.set(0.82, 1, 1); frame.position.y = -0.38; rk.add(frame);
+    const strings = new THREE.Mesh(new THREE.CircleGeometry(0.128, 20), new THREE.MeshBasicMaterial({ color: 0xf2f3f5, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); strings.scale.set(0.82, 1, 1); strings.position.y = -0.38; rk.add(strings);
+    playArm.hd.add(rk);
+  }
+  const shadow = new THREE.Mesh(R.blobGeo, R.blob); R.scene.add(shadow);
+  R.scene.add(root);
+  return { root, hips, torso, lLeg: L_.g, rLeg: R_.g, lKnee: L_.knee, rKnee: R_.knee, lArm: lA, rArm: rA, play: playArm, off: playArm === rA ? lA : rA, rk, shadow, hand: hand === 'L' ? -1 : 1, s:{} };
+}
+function ap(o, k, v, a){ o[k] = o[k] == null ? v : o[k] + (v - o[k])*a; return o[k]; }
+function poseFigure(F, P, M, dt){
+  const a = 1 - Math.exp(-dt*16);
+  F.root.position.set(P.x, 0, P.z);
+  F.shadow.position.set(P.x, 0.012, P.z);
+  // face the net, turned slightly toward the ball
+  const b = M.ball;
+  let yaw = P.side > 0 ? Math.PI : 0;
+  const toBall = Math.atan2(b.x - P.x, (b.z - P.z)) ;
+  if (M.state === 'rally' && b.lastHitter !== P.i) yaw = yaw + clamp(Math.atan2(Math.sin(toBall - yaw), Math.cos(toBall - yaw)), -0.6, 0.6)*0.6;
+  const sp = Math.hypot(P.vx, P.vz), run = clamp(sp/6, 0, 1);
+  let ll = Math.sin(P.phase)*0.85*run, rl = -ll, lk = Math.max(0, -Math.sin(P.phase - 0.5))*1.1*run, rk = Math.max(0, Math.sin(P.phase - 0.5))*1.1*run;
+  let tyaw = 0, pitch = run*0.12, crouch = 0;
+  let pX = -0.5, pZ = 0.35*F.hand, pEl = -0.6, oX = -0.3, oEl = -0.9, rkX = 1.2, rkZ = 0;
+  // ready stance when waiting
+  if (run < 0.15){ crouch = 0.06; lk = rk = 0.35; ll = rl = -0.2; }
+  const sw = P.swingT;
+  if (sw > 0){
+    if (P.swingKind === 'serve' || P.swingKind === 'smash'){
+      const t = 1 - sw/0.5;
+      pX = -3.0 + t*2.6; pZ = 0.2*F.hand; pEl = -0.2 - Math.sin(t*Math.PI)*1.2; oX = -2.6*(1 - t); tyaw = (0.6 - t*1.2)*F.hand; pitch = t*0.35;
+    } else {
+      const t = 1 - sw/0.42, fh = P.swingKind === 'fh';
+      const ph = Math.sin(t*Math.PI);
+      tyaw = (fh ? 1 : -1)*F.hand*(-1.1 + t*2.3);
+      pX = -0.4 - ph*0.9; pZ = (fh ? 1.1 : -0.6)*F.hand*(1 - t) + (fh ? -0.4 : 0.6)*F.hand*t; pEl = -0.3;
+      if (!fh){ oX = pX; oEl = -0.4; }
+      crouch = 0.08;
+    }
+  } else if (M.state === 'toss' && M.curServer === P.i){
+    oX = -2.9; pX = -2.2; pZ = 0.6*F.hand; tyaw = 0.6*F.hand; pEl = -1.6;
+  }
+  const s = F.s;
+  F.lLeg.rotation.x = ap(s, 'll', ll, a); F.rLeg.rotation.x = ap(s, 'rl', rl, a);
+  F.lKnee.rotation.x = ap(s, 'lk', lk, a); F.rKnee.rotation.x = ap(s, 'rk', rk, a);
+  F.torso.rotation.y = ap(s, 'ty', tyaw, a*1.4);
+  F.root.rotation.x = ap(s, 'pi', pitch, a);
+  F.root.rotation.y = ap(s, 'yaw', yaw, a);
+  F.root.position.y = -ap(s, 'cr', crouch, a);
+  F.play.g.rotation.x = ap(s, 'px', pX, a*1.6); F.play.g.rotation.z = ap(s, 'pz', pZ, a*1.6); F.play.el.rotation.x = ap(s, 'pe', pEl, a*1.6);
+  F.off.g.rotation.x = ap(s, 'ox', oX, a*1.4); F.off.el.rotation.x = ap(s, 'oe', oEl, a*1.4); F.off.g.rotation.z = -0.12*F.hand;
+  if (F.rk){ F.rk.rotation.x = ap(s, 'rkx', rkX, a); F.rk.rotation.z = rkZ; }
+}
+function updateScoreboard(R, M){
+  const pt = pointText(M);
+  const key = M.players.map(p => p.name).join() + JSON.stringify(M.sets) + pt.join() + M.curServer;
+  if (key === R.sb.key) return; R.sb.key = key;
+  const g = R.sb.g; g.fillStyle = '#0d1424'; g.fillRect(0, 0, 1024, 256);
+  g.font = '700 54px "Saira Semi Condensed", Arial, sans-serif'; g.textBaseline = 'middle';
+  M.players.forEach((P, i) => {
+    const y = 80 + i*100;
+    g.fillStyle = M.curServer === i ? '#d8f12a' : '#0d1424'; g.beginPath(); g.arc(40, y, 12, 0, Math.PI*2); g.fill();
+    g.fillStyle = '#ffffff'; g.textAlign = 'left'; g.fillText(P.short.toUpperCase(), 70, y);
+    g.textAlign = 'center';
+    M.sets.forEach((st, k) => { g.fillStyle = '#ffffff'; g.fillText(String(st[i]), 620 + k*90, y); });
+    g.fillStyle = '#d8f12a'; g.fillText(pt[i], 920, y);
+  });
+  R.sb.t.needsUpdate = true;
+}
+function syncScene(R, M, dt, kits){
+  if (!R.figs){
+    R.figs = M.players.map((P, i) => makeFigure(R, kits[i], true, P.d.hand));
+  }
+  M.players.forEach((P, i) => poseFigure(R.figs[i], P, M, dt));
+  const b = M.ball;
+  R.ball.position.set(b.x, b.y, b.z);
+  R.ballShadow.position.set(b.x, 0.013, b.z);
+  R.ballShadow.scale.setScalar(0.12 + Math.min(0.25, b.y*0.05));
+  // trail
+  const tp = R.trailPos;
+  for (let i = R.trailN - 1; i > 0; i--){ tp[i*3] = tp[(i-1)*3]; tp[i*3+1] = tp[(i-1)*3+1]; tp[i*3+2] = tp[(i-1)*3+2]; }
+  tp[0] = b.x; tp[1] = b.y; tp[2] = b.z;
+  if (M.state !== 'rally') for (let i = 1; i < R.trailN; i++){ tp[i*3] = b.x; tp[i*3+1] = b.y; tp[i*3+2] = b.z; }
+  R.trail.geometry.attributes.position.needsUpdate = true;
+  // aim marker for the player
+  const H = M.players[M.human];
+  if (H && M.state === 'rally' && b.lastHitter !== H.i && H.plan){
+    const ax = Math.abs(M.input.ax) > 0.2 ? M.input.ax : -sgn(M.players[1 - H.i].x || 0.3)*0.55;
+    const dep = Math.abs(M.input.ay) > 0.2 ? clamp(-M.input.ay, -1, 1) : 0.35;
+    R.aim.visible = true; R.aim.position.x = clamp(ax, -1, 1)*3.35; R.aim.position.z = -H.side*(8.2 + dep*2.7);
+  } else if (H && M.state === 'toss' && M.curServer === H.i){
+    R.aim.visible = true; const bx = M.ball.boxX, a = clamp(M.input.ax*H.side, -1, 1);
+    R.aim.position.x = bx*(2.1 - a*1.55); R.aim.position.z = -H.side*5.75;
+  } else R.aim.visible = false;
+  // bounce mark fades
+  if (R.markT > 0){ R.markT -= dt; R.mark.material.opacity = Math.max(0, R.markT/1.5)*0.7; }
+  updateScoreboard(R, M);
+  updateCamera(R, M, dt);
+}
+function bounceMark(R, x, z, out){ R.mark.position.x = x; R.mark.position.z = z; R.mark.material.color.set(out ? 0xff5a4e : 0xffffff); R.markT = 1.5; }
+function cheer(R, t, amt){
+  if (!amt) return;
+  const m = new THREE.Matrix4(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  const n = R.crowdBase.length;
+  for (let i = 0; i < n; i += 1){
+    const c = R.crowdBase[i];
+    v.copy(c.p); v.y += Math.max(0, Math.sin(t*9 + c.ph))*0.22*amt; sc.set(1, c.s, 1);
+    m.compose(v, c.q, sc); R.crowd.setMatrixAt(i, m);
+  }
+  R.crowd.instanceMatrix.needsUpdate = true;
+}
+function updateCamera(R, M, dt){
+  const W = R.vw || 1, H = R.vh || 1, portrait = H > W;
+  const fov = portrait ? 58 : 40;
+  if (R.camera.fov !== fov){ R.camera.fov = fov; R.camera.updateProjectionMatrix(); }
+  const P = M.players[M.human] || M.players[0];
+  const tx = clamp(P.x*0.25 + M.ball.x*0.1, -2.5, 2.5);
+  const k = 1 - Math.exp(-dt*2.5);
+  const py = portrait ? 11.5 : 6.6, pz = portrait ? 26 : 21.5;
+  R.camPos.x += (tx - R.camPos.x)*k; R.camPos.y += (py - R.camPos.y)*k; R.camPos.z += (pz - R.camPos.z)*k;
+  R.look.x += (tx*0.6 - R.look.x)*k; R.look.z = portrait ? -1.5 : -2.5;
+  R.camera.position.copy(R.camPos); R.camera.lookAt(R.look);
+}
+function resizeRender(R, w, h, cap){ R.vw = w; R.vh = h; R.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap)); R.renderer.setSize(w, h, false); R.camera.aspect = w/h; R.camera.updateProjectionMatrix(); }
+function renderFrame(R){ R.renderer.render(R.scene, R.camera); }
+function resetFigures(R){
+  if (!R.figs) return;
+  for (const F of R.figs){ R.scene.remove(F.root); R.scene.remove(F.shadow); F.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  R.figs = null;
+}
+/*RENDER-END*/
+
+/*UI-START*/
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('tl1.'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('tl1.'+k, JSON.stringify(v)); }catch(e){} }
+};
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const COLORS = ['#D42A24','#1F6FEB','#F2F3F5','#14213D','#E8833A','#2F9E5B','#7B5BD6','#F2C230'];
+let opts = Object.assign({ format:'quick', difficulty:'normal', sound:'on', voice:'on', view:'mine' }, store.get('opts', {}));
+let career = store.get('career', null);
+function saveCareer(){ store.set('career', career); }
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); }
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+$('b-start').addEventListener('click', () => { AU.init(); if (career) { renderHub(); show('s-hub'); } else { renderNew(); show('s-new'); } });
+
+/* ---------- new career ---------- */
+let draft = { tour:'atp', hand:'R', color:'#D42A24' };
+function seg(id, items, get, set){
+  const el = $(id);
+  el.innerHTML = items.map(([v, l]) => '<button data-v="'+v+'" aria-pressed="'+(String(get()) === String(v))+'">'+l+'</button>').join('');
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { set(b.dataset.v); el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+}
+function renderNew(){
+  seg('f-tour', [['atp',"Men's tour"],['wta',"Women's tour"]], () => draft.tour, v => draft.tour = v);
+  seg('f-hand', [['R','Right-handed'],['L','Left-handed']], () => draft.hand, v => draft.hand = v);
+  $('f-col').innerHTML = COLORS.map(c => '<button style="background:'+c+'" aria-label="Kit colour" aria-pressed="'+(draft.color === c)+'" data-c="'+c+'"></button>').join('');
+  $('f-col').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { draft.color = b.dataset.c; renderNew(); }));
+}
+$('b-create').addEventListener('click', () => {
+  const name = ($('f-name').value || '').trim().slice(0, 22) || 'You';
+  career = { name, tour: draft.tour, hand: draft.hand, color: draft.color, points: 0, wins: 0, losses: 0, history: [], boards: { atp: buildBoard('atp'), wta: buildBoard('wta') } };
+  career.level = myLevel(career);
+  saveCareer(); opts.view = 'mine'; renderHub(); show('s-hub');
+});
+$('b-reset').addEventListener('click', () => { draft = { tour: career ? career.tour : 'atp', hand: career ? career.hand : 'R', color: career ? career.color : COLORS[0] }; renderNew(); $('f-name').value = career ? career.name : ''; show('s-new'); });
+
+/* ---------- hub ---------- */
+function meEntry(){ return { name: career.name, points: career.points, level: myLevel(career), cc:'' }; }
+function myRank(){ const list = rankList(career.boards[career.tour], meEntry()); return list.findIndex(x => x.me) + 1; }
+function challengeList(){
+  const list = rankList(career.boards[career.tour], meEntry()), i = list.findIndex(x => x.me);
+  const out = [];
+  for (let k = Math.max(0, i - 3); k < i; k++) out.push(list[k]);
+  if (list[i + 1]) out.push(list[i + 1]);
+  return out.reverse();
+}
+function renderHub(){
+  const lvl = myLevel(career), rank = myRank();
+  $('me-rank').textContent = '#' + rank; $('me-name').textContent = career.name;
+  $('me-tour').textContent = (career.tour === 'atp' ? "Men's tour" : "Women's tour") + ', ' + (career.hand === 'L' ? 'left-handed' : 'right-handed');
+  $('me-pts').textContent = career.points.toLocaleString('en-US'); $('me-wl').textContent = career.wins + '–' + career.losses; $('me-lvl').textContent = Math.round(lvl);
+  const ch = challengeList();
+  $('chals').innerHTML = ch.map(p => '<button class="chal" data-id="'+p.id+'"><div class="nm"><b>'+esc(p.name)+(p.real ? '' : '<span class="tag">AI</span>')+'</b><small>'+(p.cc ? p.cc+', ' : '')+p.pts.toLocaleString('en-US')+' pts, rating '+Math.round(p.rating)+'</small></div><em>Play</em></button>').join('') || '<p class="note">You are No. 1. Defend your place in exhibitions.</p>';
+  $('chals').querySelectorAll('.chal').forEach(b => b.addEventListener('click', () => startCareerMatch(b.dataset.id, true)));
+  seg('o-fmt', [['quick','1 set to 4'],['standard','1 set to 6'],['full','Best of 3']], () => opts.format, v => { opts.format = v; store.set('opts', opts); });
+  seg('o-dif', [['easy','Easy'],['normal','Normal'],['hard','Hard']], () => opts.difficulty, v => { opts.difficulty = v; store.set('opts', opts); });
+  seg('o-snd', [['on','On'],['off','Off']], () => opts.sound, v => { opts.sound = v; store.set('opts', opts); AU.setOn(v === 'on'); });
+  seg('o-voc', [['on','On'],['off','Off']], () => opts.voice, v => { opts.voice = v; store.set('opts', opts); });
+  const tours = [['mine', career.tour === 'atp' ? "Men's" : "Women's"], ['other', career.tour === 'atp' ? "Women's" : "Men's"]];
+  seg('o-board', tours, () => opts.view, v => { opts.view = v; store.set('opts', opts); renderBoard(); });
+  renderBoard();
+}
+function renderBoard(){
+  const tour = opts.view === 'other' ? (career.tour === 'atp' ? 'wta' : 'atp') : career.tour;
+  const mine = tour === career.tour;
+  $('lb-title').textContent = (tour === 'atp' ? "Men's" : "Women's") + ' leaderboard';
+  const list = rankList(career.boards[tour], mine ? meEntry() : null);
+  $('board').innerHTML = list.map((p, i) => '<tr class="'+(p.me ? 'me' : '')+'"><td class="r">'+(i+1)+'</td><td><button data-id="'+(p.me ? '' : p.id)+'" data-tour="'+tour+'">'+esc(p.name)+(p.me ? '<span class="tag">You</span>' : p.real ? '' : '<span class="tag">AI</span>')+'</button></td><td class="c">'+esc(p.cc || '')+'</td><td class="p">'+p.pts.toLocaleString('en-US')+'</td></tr>').join('');
+  $('board').querySelectorAll('button[data-id]').forEach(b => { if (b.dataset.id) b.addEventListener('click', () => openPlayer(b.dataset.id, b.dataset.tour)); });
+}
+let ppSel = null;
+function findPlayer(id){ for (const t of ['atp','wta']){ const p = career.boards[t].find(x => x.id === id); if (p) return { p, tour:t }; } return null; }
+function openPlayer(id, tour){
+  const f = findPlayer(id); if (!f) return; ppSel = f;
+  const p = f.p, list = rankList(career.boards[f.tour], f.tour === career.tour ? meEntry() : null), rank = list.findIndex(x => x.id === id) + 1;
+  $('pp-name').textContent = p.name;
+  const styleTxt = { power:'big hitter', defense:'great defender', serve:'big server', drop:'drop shots', net:'comes to the net', slice:'uses slice' };
+  const st = p.style ? p.style.split(' ').map(s => styleTxt[s]).filter(Boolean).join(', ') : 'all-round';
+  $('pp-info').textContent = 'No. ' + rank + (p.cc ? ', ' + p.cc : '') + '. ' + p.pts.toLocaleString('en-US') + ' points. Rating ' + Math.round(p.rating) + ', ' + st + (p.hand === 'L' ? ', left-handed' : '') + '.' + (p.real ? '' : ' Computer player.');
+  const canCh = f.tour === career.tour && challengeList().some(x => x.id === id);
+  $('pp-ch').style.display = canCh ? '' : 'none';
+  $('o-player').classList.add('on');
+}
+$('pp-close').addEventListener('click', () => $('o-player').classList.remove('on'));
+$('pp-exh').addEventListener('click', () => { $('o-player').classList.remove('on'); startCareerMatch(ppSel.p.id, false); });
+$('pp-ch').addEventListener('click', () => { $('o-player').classList.remove('on'); startCareerMatch(ppSel.p.id, true); });
+
+/* ---------- audio ---------- */
+const AU = (() => {
+  let ctx = null, master = null, bed = null, on = opts.sound === 'on';
+  function init(){
+    if (ctx){ if (ctx.state === 'suspended') ctx.resume(); return; }
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return; }
+    master = ctx.createGain(); master.gain.value = on ? 0.8 : 0; master.connect(ctx.destination);
+    const len = ctx.sampleRate*3, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let l = 0;
+    for (let i = 0; i < len; i++){ const w = Math.random()*2 - 1; l = (l + 0.02*w)/1.02; d[i] = l*3.5; }
+    AU.noise = buf;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 650; f.Q.value = 0.5;
+    bed = ctx.createGain(); bed.gain.value = 0.03; src.connect(f).connect(bed).connect(master); src.start();
+  }
+  function setOn(v){ on = v; if (master) master.gain.setTargetAtTime(v ? 0.8 : 0, ctx.currentTime, 0.05); }
+  function burst(freq, q, dur, vol, type){
+    if (!ctx || !on) return;
+    const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = AU.noise;
+    const f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    s.connect(f).connect(g).connect(master); s.start(t, Math.random()*2); s.stop(t + dur + 0.05);
+  }
+  function tone(freq, dur, vol){
+    if (!ctx || !on) return;
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq*0.6, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.02);
+  }
+  return {
+    init, setOn,
+    hit(sp){ const v = clamp(sp/40, 0.25, 1); burst(1700, 1.2, 0.07, 0.9*v); tone(420, 0.06, 0.5*v); },
+    bounce(){ burst(500, 1.0, 0.06, 0.35); tone(160, 0.05, 0.25); },
+    applause(level){ if (!ctx || !on) return; for (let i = 0; i < 6; i++) setTimeout(() => burst(2400 + Math.random()*1500, 0.7, 0.9, 0.08*level), i*120); burst(1200, 0.4, 1.8, 0.12*level); },
+    ooh(){ if (!ctx || !on) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.linearRampToValueAtTime(170, t + 0.8); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.9); o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + 1); }
+  };
+})();
+function say(text){
+  if (opts.voice !== 'on' || opts.sound !== 'on' || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; u.pitch = 0.95; u.lang = 'en-GB'; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch(e){}
+}
+
+/* ---------- match ---------- */
+let M = null, R = null, raf = 0, lastT = 0, paused = false, matchCtx = null, kits = null, hudT = 0;
+const keys = {};
+const isTouch = (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
+if (!isTouch) document.body.classList.add('desktop');
+const isPhone = Math.min(screen.width, screen.height) < 500;
+function hashCol(s){ let h = 0; for (let i = 0; i < s.length; i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return ['#1F6FEB','#2F9E5B','#14213D','#E8833A','#7B5BD6','#F2F3F5','#0E8C8C','#B3122E'][h % 8]; }
+function ensureRender(){
+  if (R) return true;
+  if (typeof THREE === 'undefined'){ alert('The 3D engine could not load. Check your connection and reload.'); return false; }
+  try { R = initRender($('c3d')); } catch(e){ alert('3D graphics are not available on this device.'); return false; }
+  return true;
+}
+function fit(){ if (!R) return; const el = $('s-match'); resizeRender(R, el.clientWidth, el.clientHeight, isPhone ? 1.5 : 2); }
+window.addEventListener('resize', () => { if (M) fit(); });
+function startCareerMatch(id, ranked){
+  const f = findPlayer(id); if (!f) return;
+  const o = f.p;
+  matchCtx = { oppId: id, ranked, tour: f.tour, rankBefore: myRank() };
+  const women = f.tour === 'wta';
+  const me = { name: career.name, short: career.name.split(' ')[0], rating: myLevel(career), style:'', hand: career.hand };
+  const op = { name: o.name, short: shortName(o.name), rating: o.rating, style: o.style, hand: o.hand };
+  let oc = hashCol(o.name); if (oc.toLowerCase() === career.color.toLowerCase()) oc = '#F2F3F5' === oc ? '#14213D' : '#F2F3F5';
+  kits = [{ shirt: career.color, shorts: career.color === '#F2F3F5' ? '#14213D' : '#F2F3F5', skirt: career.tour === 'wta', long: career.tour === 'wta', racket: '#14213D' },
+          { shirt: oc, shorts: oc === '#F2F3F5' ? '#14213D' : '#F2F3F5', skirt: women, long: women, racket: '#D42A24' }];
+  show('s-match');
+  if (!ensureRender()){ show('s-hub'); return; }
+  resetFigures(R);
+  M = makeMatch(me, op, { format: opts.format, difficulty: opts.difficulty, human: 0 });
+  closeOverlays(); paused = false; fit();
+  $('b-net').setAttribute('aria-pressed', 'false');
+  toast(isTouch ? 'Tap a shot when the marker hits the green. Drag on the left to aim.' : 'Press J (topspin) when the marker hits the green. Arrows aim.', 4500);
+  if (isTouch && window.innerHeight > window.innerWidth) setTimeout(() => toast('Turn your device sideways for the best view.', 3500), 4600);
+  say((ranked ? '' : 'Exhibition. ') + op.name + ' against ' + me.name + '. ' + M.players[M.curServer].short + ' to serve.');
+  lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+let toastTimer = 0, callTimer = 0, gradeTimer = 0;
+function toast(t, ms){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), ms || 3000); }
+function call(t, ms){ const el = $('call'); el.textContent = t; el.classList.add('on'); clearTimeout(callTimer); callTimer = setTimeout(() => el.classList.remove('on'), ms || 1400); }
+function grade(t, col){ const el = $('grade'); el.textContent = t; el.style.color = col; el.classList.add('on'); clearTimeout(gradeTimer); gradeTimer = setTimeout(() => el.classList.remove('on'), 650); }
+
+let joyId = null, jbx = 0, jby = 0, joyX = 0, joyY = 0;
+function readInput(){
+  let x = joyX, y = joyY;
+  if (joyId === null){ x = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); y = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); }
+  M.input.ax = clamp(x, -1, 1); M.input.ay = clamp(y, -1, 1);
+}
+let cheerT = 0, cheerAmt = 0;
+function loop(now){
+  raf = requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastT)/1000); lastT = now;
+  if (!M) return;
+  if (!paused){ readInput(); step(M, dt); handleEvents(); }
+  syncScene(R, M, paused ? 0 : dt, kits);
+  if (cheerAmt > 0){ cheerT += dt; cheerAmt = Math.max(0, cheerAmt - dt*0.5); cheer(R, cheerT, cheerAmt); if (cheerAmt === 0) cheer(R, 0, 0.0001); }
+  renderFrame(R);
+  hud();
+}
+function handleEvents(){
+  const H = M.players[0];
+  while (M.ev.length){
+    const e = M.ev.shift();
+    if (e.t === 'hit' || e.t === 'serve'){ AU.hit(e.speed); if (e.t === 'serve' && e.p === 1) toast(Math.round(e.speed*3.6) + ' km/h', 1200); }
+    else if (e.t === 'bounce'){ AU.bounce(); bounceMark(R, e.x, e.z, e.out); }
+    else if (e.t === 'grade'){ const g = { perfect:['Perfect','#7ee08a'], good:['Good','#d8f12a'], ok:[e.offset < 0 ? 'Early' : 'Late','#e8b84a'], bad:[e.offset < 0 ? 'Too early' : 'Too late','#ff8a7a'] }[e.grade]; grade(g[0], g[1]); }
+    else if (e.t === 'whiff') grade('Missed', '#ff8a7a');
+    else if (e.t === 'fault'){ call(e.reason === 'net' ? 'Net. Fault' : 'Fault'); say('Fault'); }
+    else if (e.t === 'netball'){ AU.ooh(); }
+    else if (e.t === 'point'){
+      const mine = e.w === 0;
+      const reasonTxt = { ace:'Ace', df:'Double fault', winner: mine ? 'Winner' : 'Point ' + M.players[1].short, out:'Out', net:'Net' }[e.reason] || '';
+      const scoreTxt = M.winner >= 0 ? '' : (e.gameWon ? e.call : pointLine());
+      call((reasonTxt ? reasonTxt + '. ' : '') + scoreTxt, 1700);
+      say((e.reason === 'out' ? 'Out. ' : e.reason === 'ace' ? '' : e.reason === 'df' ? 'Double fault. ' : '') + e.call);
+      AU.applause(e.gameWon ? 1 : 0.6); cheerAmt = e.gameWon ? 1 : 0.5;
+    }
+    else if (e.t === 'over') setTimeout(endMatch, 300);
+  }
+}
+function pointLine(){ const p = pointText(M); if (M.tb) return p[0] + '–' + p[1]; if (p[0] === 'Ad' || p[1] === 'Ad') return 'Advantage ' + M.players[p[0] === 'Ad' ? 0 : 1].short; if (p[0] === '40' && p[1] === '40') return 'Deuce'; const s = M.curServer; return pointText(M)[s] + '–' + pointText(M)[1 - s]; }
+function hud(){
+  const pt = pointText(M);
+  hudT -= 1; if (hudT <= 0){ hudT = 6;
+    $('score').innerHTML = M.players.map((P, i) => '<div class="row"><span class="sv'+(M.curServer === i && M.state !== 'over' ? ' on' : '')+'"></span><span class="nm">'+esc(P.short)+'</span><span class="sets">'+M.sets.map(s => '<span>'+s[i]+'</span>').join('')+'</span><span class="pt">'+(M.state === 'over' ? '' : pt[i])+'</span></div>').join('');
+  }
+  const H = M.players[0];
+  const tim = $('timing'), met = $('meter');
+  if (M.state === 'rally' && H.plan && M.ball.lastHitter !== 0 && !M.press){
+    const d = H.plan.t - M.t;
+    if (d < 1.0 && d > -T_MAX){
+      tim.classList.add('on');
+      const w = M.diff.win || 1;
+      $('z-perf').style.width = (T_PERFECT*w*100) + '%'; $('z-good').style.width = (T_GOOD*w*100) + '%'; $('z-ok').style.width = (T_OK*w*100) + '%';
+      $('mk').style.left = (50 + clamp(d, -0.5, 1)*50) + '%';
+    } else tim.classList.remove('on');
+  } else tim.classList.remove('on');
+  if (M.state === 'toss' && M.curServer === 0){ met.classList.add('on'); $('meter-i').style.width = Math.round(M.serveMeter*100) + '%'; }
+  else met.classList.remove('on');
+  if (M.state === 'ready' && M.curServer === 0 && !hud.served){ hud.served = true; toast('Your serve: tap any shot to toss, tap again to hit. Aim left or right.', 3500); }
+}
+function endMatch(){
+  if (!M) return;
+  const won = M.winner === 0, S = M.stats;
+  $('e-title').textContent = won ? 'You win' : 'You lose';
+  $('e-score').textContent = M.sets.map(s => s[0] + '–' + s[1]).join(', ');
+  let gain = '';
+  if (matchCtx.ranked){
+    if (won){ career.points += 200; career.wins++; } else career.losses++;
+    career.history.unshift({ opp: M.players[1].name, won, score: M.sets.map(s => s[0] + '–' + s[1]).join(' '), at: Date.now() });
+    career.history = career.history.slice(0, 40);
+    saveCareer();
+    const after = myRank(), moved = matchCtx.rankBefore - after;
+    gain = won ? '<div class="gain">+200 points. Now No. ' + after + (moved > 0 ? ' (up ' + moved + ')' : '') + ' with ' + career.points.toLocaleString('en-US') + ' points. Level ' + Math.round(myLevel(career)) + '.</div>' : '<p class="note">No points this time. You stay at No. ' + after + '.</p>';
+  } else gain = '<p class="note">Exhibition match. No ranking points.</p>';
+  $('e-gain').innerHTML = gain;
+  const pct = (a, b) => b ? Math.round(100*a/b) + '%' : '–';
+  const row = (l, a, b) => '<tr><td>'+a+'</td><td class="l">'+l+'</td><td>'+b+'</td></tr>';
+  $('e-stats').innerHTML = '<tr><td>'+esc(M.players[0].short)+'</td><td class="l"></td><td>'+esc(M.players[1].short)+'</td></tr>' +
+    row('Points won', S.pts[0], S.pts[1]) + row('Aces', S.aces[0], S.aces[1]) + row('Double faults', S.df[0], S.df[1]) + row('Winners', S.winners[0], S.winners[1]) + row('Errors', S.errors[0], S.errors[1]) + row('First serves in', pct(S.firstIn[0], S.firstTot[0]), pct(S.firstIn[1], S.firstTot[1])) + row('Longest rally', S.longest, '');
+  $('o-end').classList.add('on');
+  if (won) { AU.applause(1.3); cheerAmt = 1.2; }
+}
+$('b-cont').addEventListener('click', () => { cancelAnimationFrame(raf); M = null; closeOverlays(); renderHub(); show('s-hub'); });
+function closeOverlays(){ document.querySelectorAll('.overlay').forEach(o => o.classList.remove('on')); }
+function pause(){ if (!M || M.state === 'over' || paused) return; paused = true; $('o-pause').classList.add('on'); }
+function resume(){ $('o-pause').classList.remove('on'); paused = false; lastT = performance.now(); }
+$('b-pause').addEventListener('click', pause);
+$('b-resume').addEventListener('click', resume);
+$('b-quit').addEventListener('click', () => { if (!M) return; paused = false; $('o-pause').classList.remove('on'); M.winner = 1; M.state = 'over'; M.ev.push({ t:'over', w:1 }); handleEvents(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+
+/* ---------- input ---------- */
+function press(type){
+  if (!M || paused) return;
+  AU.init();
+  const r = humanPress(M, type);
+  if (r === 'early') grade('Too early', '#ff8a7a');
+}
+const zone = $('aimzone'), joy = $('joy'), knob = $('joyk');
+function joyMove(e){ const dx = e.clientX - jbx, dy = e.clientY - jby, d = Math.hypot(dx, dy), r = 56, m = Math.min(1, d/r), nx = d ? dx/d : 0, ny = d ? dy/d : 0; joyX = nx*m; joyY = ny*m; knob.style.transform = 'translate('+(nx*m*r*0.6)+'px,'+(ny*m*r*0.6)+'px)'; }
+zone.addEventListener('pointerdown', e => { if (joyId !== null) return; e.preventDefault(); joyId = e.pointerId; try{ zone.setPointerCapture(e.pointerId); }catch(_){} const r = $('s-match').getBoundingClientRect(); jbx = e.clientX; jby = e.clientY; joy.style.left = (e.clientX - r.left)+'px'; joy.style.top = (e.clientY - r.top)+'px'; joy.classList.add('on'); $('joy-hint').style.display = 'none'; joyMove(e); });
+zone.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e); });
+const joyEnd = e => { if (e.pointerId !== joyId) return; joyId = null; joy.classList.remove('on'); knob.style.transform = ''; joyX = joyY = 0; };
+zone.addEventListener('pointerup', joyEnd); zone.addEventListener('pointercancel', joyEnd); zone.addEventListener('lostpointercapture', joyEnd);
+for (const [id, type] of [['b-top','topspin'],['b-flat','flat'],['b-slice','slice'],['b-lob','lob']]){
+  const b = $(id);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('down'); press(type); });
+  ['pointerup','pointercancel','pointerleave'].forEach(t => b.addEventListener(t, () => b.classList.remove('down')));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+$('b-net').addEventListener('click', () => { if (!M) return; M.input.net = !M.input.net; $('b-net').setAttribute('aria-pressed', String(M.input.net)); });
+$('s-match').addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+const KM = { ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ArrowUp:'up', w:'up', W:'up', ArrowDown:'down', s:'down', S:'down' };
+window.addEventListener('keydown', e => {
+  if (!$('s-match').classList.contains('on')) return;
+  if (KM[e.key]){ keys[KM[e.key]] = true; e.preventDefault(); return; }
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === 'p' || e.key === 'Escape'){ if (paused) resume(); else pause(); return; }
+  if (k === 'j' || e.key === ' '){ press('topspin'); e.preventDefault(); }
+  if (k === 'k') press('flat');
+  if (k === 'l') press('slice');
+  if (k === 'i') press('lob');
+  if (k === 'n' && M){ M.input.net = !M.input.net; $('b-net').setAttribute('aria-pressed', String(M.input.net)); }
+});
+window.addEventListener('keyup', e => { if (KM[e.key]) keys[KM[e.key]] = false; });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+/*UI-END*/
+
+})();
+</script>
+</body>
+</html>
+
+</body></html>

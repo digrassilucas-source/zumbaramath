@@ -1,0 +1,343 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dictée de Claude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playwrite+FR+Moderne:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a French school notebook page (cahier Seyès) in light, a classroom slate in dark; one centered column of work. */
+:root{
+  --paper:#fdfdfb; --line:#c9d6ee; --line-strong:#9db3df; --margin:#e0524a;
+  --ink:#1f3a93; --text:#1d2233; --muted:#5d6680; --card:#ffffff; --card-edge:#d7deec;
+  --good:#1e8a4c; --good-bg:#e4f5ea; --bad:#c8322a; --bad-bg:#fbe7e5; --warn:#b26a00; --warn-bg:#fff2d9;
+  --tab-v:#3b6fd8; --tab-a:#d8563b; --tab-d:#2f9a6a; --tab-p:#8a4fd0;
+  --hand:"Playwrite FR Moderne","Segoe Print","Bradley Hand",cursive;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1e2a26; --line:#2b3a35; --line-strong:#34463f; --margin:#c9655c;
+  --ink:#f3f0dc; --text:#ecebe1; --muted:#a9b3ad; --card:#26342f; --card-edge:#3a4b45;
+  --good:#7fdc9f; --good-bg:#21402f; --bad:#ff8f86; --bad-bg:#47282a; --warn:#ffc46b; --warn-bg:#45391f;
+  --tab-v:#7aa2ff; --tab-a:#ff8f6e; --tab-d:#6fd6a5; --tab-p:#c39bff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1e2a26; --line:#2b3a35; --line-strong:#34463f; --margin:#c9655c;
+  --ink:#f3f0dc; --text:#ecebe1; --muted:#a9b3ad; --card:#26342f; --card-edge:#3a4b45;
+  --good:#7fdc9f; --good-bg:#21402f; --bad:#ff8f86; --bad-bg:#47282a; --warn:#ffc46b; --warn-bg:#45391f;
+  --tab-v:#7aa2ff; --tab-a:#ff8f6e; --tab-d:#6fd6a5; --tab-p:#c39bff; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);color:var(--text);font:18px/1.45 var(--sans);
+  background-image:linear-gradient(90deg,transparent 0 calc(max(16px,env(safe-area-inset-left,0px)) + 26px),var(--margin) calc(max(16px,env(safe-area-inset-left,0px)) + 26px) calc(max(16px,env(safe-area-inset-left,0px)) + 28px),transparent calc(max(16px,env(safe-area-inset-left,0px)) + 28px)),
+    repeating-linear-gradient(180deg,transparent 0 31px,var(--line-strong) 31px 32px),
+    repeating-linear-gradient(180deg,transparent 0 7px,var(--line) 7px 8px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:720px;margin:0 auto;padding-left:24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1{font-family:var(--hand);font-weight:400;color:var(--ink);font-size:clamp(34px,7vw,56px);line-height:1.25;margin:6px 0 2px;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--muted);max-width:60ch}
+.label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.cats{grid-template-columns:1fr}}
+.cat{position:relative;text-align:left;background:var(--card);border:2px solid var(--card-edge);border-radius:14px;padding:14px 16px 14px 22px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cat::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:7px;border-radius:0 6px 6px 0;background:var(--tab)}
+.cat b{font-size:20px}
+.cat span{color:var(--muted);font-size:15px}
+.cat .tick{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;border:2px solid var(--card-edge);display:grid;place-items:center;font-size:16px;font-weight:700}
+.cat[aria-pressed="true"]{border-color:var(--tab)}
+.cat[aria-pressed="true"] .tick{background:var(--tab);border-color:var(--tab);color:var(--card)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.levels{grid-template-columns:1fr}}
+.lvl{background:var(--ink);color:var(--paper);border:0;border-radius:14px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 55%,black)}
+.lvl:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 55%,black)}
+.lvl b{font-family:var(--hand);font-weight:400;font-size:26px;line-height:1.4}
+.lvl span{font-size:14px;opacity:.85;text-align:center}
+.best{font-size:13px;margin-top:4px;opacity:.9}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
+/* game */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.back{background:none;border:2px solid var(--card-edge);border-radius:10px;padding:6px 12px;font-weight:700}
+.chip{font-size:14px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--card);border:1px solid var(--card-edge)}
+.prog{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.dots{display:flex;gap:6px;margin:6px 0 16px}
+.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.half{background:var(--warn)}.dots i.no{background:var(--bad)}.dots i.now{background:var(--ink)}
+.stage{background:var(--card);border:2px solid var(--card-edge);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.listen{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.speak{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:16px;padding:14px 20px;font-size:20px;font-weight:700}
+.speak svg{width:28px;height:28px}
+.speak.on{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.speak.on{animation:none}}
+.small{background:none;border:2px solid var(--card-edge);border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px}
+.ctx{font-size:22px;color:var(--text);min-height:1.5em}
+.ctx .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--ink);margin:0 4px}
+.slots{font-family:ui-monospace,Menlo,monospace;letter-spacing:6px;color:var(--muted);font-size:20px;min-height:1.2em}
+.write{position:relative}
+#answer{width:100%;font:700 32px/1.2 var(--sans);color:var(--ink);padding:14px 16px;border-radius:12px;border:2px solid var(--card-edge);
+  background-color:var(--paper);background-image:repeating-linear-gradient(180deg,transparent 0 15px,var(--line) 15px 16px);letter-spacing:.02em}
+#answer.ok{border-color:var(--good)}#answer.no{border-color:var(--bad)}#answer.half{border-color:var(--warn)}
+.accents{display:flex;flex-wrap:wrap;gap:6px}
+.accents button{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--card-edge);background:var(--paper);font-size:20px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.go{flex:1;min-width:160px;background:var(--margin);color:#fff;border:0;border-radius:14px;padding:14px;font-size:20px;font-weight:700}
+.go.next{background:var(--good)}
+.hint{background:none;border:2px dashed var(--card-edge);border-radius:14px;padding:12px 14px;font-weight:700}
+.result{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.result.ok{background:var(--good-bg)}.result.no{background:var(--bad-bg)}.result.half{background:var(--warn-bg)}
+.stamp{font-family:var(--hand);font-size:28px;line-height:1.4}
+.result.ok .stamp{color:var(--good)}.result.no .stamp{color:var(--bad)}.result.half .stamp{color:var(--warn)}
+.word{font-size:30px;font-weight:700;letter-spacing:.02em}
+.word .x{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+.mine{color:var(--muted);font-size:16px}
+.pt{font-size:16px}
+.pt b{color:var(--ink)}
+.ex{font-style:italic}
+/* end */
+.grade{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mark{font-family:var(--hand);color:var(--margin);font-size:64px;line-height:1.2;transform:rotate(-6deg);border:3px solid var(--margin);border-radius:50%;width:150px;height:150px;display:grid;place-items:center;flex:none}
+.comment{font-family:var(--hand);color:var(--margin);font-size:26px;line-height:1.5}
+.recap{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.recap div{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--card-edge);border-radius:10px;padding:8px 12px;min-width:0}
+.recap .w{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.recap .y{color:var(--muted);margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.recap .s{width:22px;flex:none;font-weight:700}
+.s.ok{color:var(--good)}.s.no{color:var(--bad)}.s.half{color:var(--warn)}
+.sound-msg{font-size:14px;color:var(--bad)}
+</style>
+
+<main>
+  <!-- page principale -->
+  <section id="home">
+    <h1>Dictée de Claude</h1>
+    <p class="lead">Claude dit un mot en français. Tu écoutes, puis tu l'écris dans la case. Choisis ce que tu veux apprendre et ton niveau.</p>
+    <div class="label">1. Qu'est-ce qu'on apprend ?</div>
+    <div class="cats" id="cats"></div>
+    <div class="label">2. Choisis ton niveau</div>
+    <div class="levels">
+      <button class="lvl" data-lvl="facile"><b>Facile</b><span>Les accents ne comptent pas. Tu vois le nombre de lettres.</span><span class="best" data-best="facile"></span></button>
+      <button class="lvl" data-lvl="normal"><b>Normal</b><span>Il faut les accents. Un accent oublié vaut la moitié.</span><span class="best" data-best="normal"></span></button>
+      <button class="lvl" data-lvl="difficile"><b>Difficile</b><span>Des mots plus longs. Tout doit être parfait.</span><span class="best" data-best="difficile"></span></button>
+    </div>
+    <p class="note">10 mots par dictée. Chaque mot vaut 2 points, la note est sur 20, comme à l'école en France.</p>
+  </section>
+
+  <!-- page de la dictée -->
+  <section id="game" hidden>
+    <div class="bar">
+      <button class="back" id="b-back">← Menu</button>
+      <span class="chip" id="g-info"></span>
+      <span class="prog" id="g-prog"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="stage">
+      <div class="listen">
+        <button class="speak" id="b-say" aria-label="Écouter le mot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Écouter</button>
+        <button class="small" id="b-slow">Lentement</button>
+        <button class="small" id="b-sent">Dans une phrase</button>
+      </div>
+      <div class="sound-msg" id="sound-msg" hidden></div>
+      <div class="ctx" id="ctx"></div>
+      <div class="slots" id="slots"></div>
+      <div class="write"><input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Écris le mot ici" aria-label="Écris le mot ici"></div>
+      <div class="accents" id="accents"></div>
+      <div class="actions">
+        <button class="hint" id="b-hint">Indice</button>
+        <button class="go" id="b-check">Vérifier</button>
+      </div>
+      <div class="result" id="result" hidden></div>
+    </div>
+  </section>
+
+  <!-- fin -->
+  <section id="end" hidden>
+    <h1>Ta note</h1>
+    <div class="grade"><div class="mark" id="e-mark"></div><div class="comment" id="e-comment"></div></div>
+    <div class="recap" id="recap"></div>
+    <div class="actions"><button class="go next" id="b-again">Rejouer</button><button class="go" id="b-menu">Menu</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+// ---------------- mots ----------------
+// w: le mot, pt: traduction en portugais, ex: phrase. Pour déterminants et pronoms, ex contient ___ à la place du mot.
+const V = (w, pt, ex, alt) => ({ w, pt, ex, alt });
+const WORDS = {
+  verbe: {
+    name: 'Verbes', hint: 'manger, choisir, recevoir', tab: '--tab-v', blank: false,
+    facile: [V('manger','comer','Je vais manger une pomme.'),V('boire','beber',"Je vais boire de l'eau."),V('jouer','brincar, jogar','On va jouer au foot.'),V('dormir','dormir','Le bébé va dormir.'),V('parler','falar','Je veux parler avec toi.'),V('aller','ir','On va aller à la plage.'),V('faire','fazer','Je vais faire un gâteau.'),V('voir','ver','Je veux voir la mer.'),V('lire','ler',"J'aime lire des livres."),V('chanter','cantar','Elle va chanter une chanson.'),V('danser','dançar','On va danser ce soir.'),V('nager','nadar',"J'aime nager dans la piscine."),V('courir','correr','Je vais courir très vite.'),V('sauter','pular','Le chat va sauter sur le lit.'),V('rire','rir',"J'aime rire avec mes amis.")],
+    normal: [V('choisir','escolher','Tu dois choisir une carte.'),V('finir','terminar','Je vais finir mes devoirs.'),V('écrire','escrever','Je vais écrire une lettre.'),V('prendre','pegar','Je vais prendre le bus.'),V('comprendre','entender','Je veux comprendre la leçon.'),V('apprendre','aprender','On va apprendre le français.'),V('regarder','olhar, assistir','On va regarder un film.'),V('écouter','escutar',"J'aime écouter de la musique."),V('attendre','esperar','Il faut attendre le bus.'),V('ouvrir','abrir','Je vais ouvrir la porte.'),V('fermer','fechar','Tu peux fermer la fenêtre ?'),V('oublier','esquecer','Je ne veux pas oublier mon sac.'),V('commencer','começar','Le film va commencer.'),V('voyager','viajar',"J'aime voyager en avion."),V('gagner','ganhar','Je vais gagner la course.')],
+    difficile: [V('réfléchir','pensar, refletir','Il faut réfléchir avant de répondre.'),V('recevoir','receber','Je vais recevoir un cadeau.'),V('apercevoir','avistar','On peut apercevoir la tour Eiffel.'),V('connaître','conhecer','Je veux connaître ton frère.',['connaitre']),V('éteindre','apagar','Il faut éteindre la lumière.'),V('accueillir','acolher','On va accueillir nos amis.'),V('envoyer','enviar','Je vais envoyer un message.'),V('préférer','preferir','Tu vas préférer ce jeu.'),V('essayer','tentar','Je vais essayer encore une fois.'),V('vieillir','envelhecer','Tout le monde va vieillir.'),V('atteindre','alcançar','Il veut atteindre le sommet.'),V('résoudre','resolver',"Je vais résoudre l'énigme."),V('obéir','obedecer','Le chien doit obéir.'),V('appeler','chamar, ligar','Je vais appeler ma mère.'),V('jeter','jogar fora','Il faut jeter les papiers à la poubelle.')]
+  },
+  adjectif: {
+    name: 'Adjectifs', hint: 'grand, heureux, délicieux', tab: '--tab-a', blank: false,
+    facile: [V('grand','grande','Mon frère est grand.'),V('petit','pequeno','Le chat est petit.'),V('rouge','vermelho',"J'ai un ballon rouge."),V('vert','verde',"L'arbre est vert."),V('noir','preto','Le chien est noir.'),V('blanc','branco',"J'ai un tee-shirt blanc."),V('bleu','azul','Le ciel est bleu.'),V('gros','grande, gordo',"C'est un gros gâteau."),V('joli','bonito',"C'est un joli dessin."),V('chaud','quente','Le café est chaud.'),V('bon','bom','Ce gâteau est bon.'),V('beau','bonito',"Il fait beau aujourd'hui."),V('jaune','amarelo','Le soleil est jaune.'),V('long','comprido','Le serpent est long.'),V('froid','frio','Le vent est froid.')],
+    normal: [V('heureux','feliz','Je suis heureux.'),V('gentil','gentil, legal','Mon ami est gentil.'),V('rapide','rápido','La voiture est rapide.'),V('fatigué','cansado','Je suis fatigué.'),V('content','contente','Le chien est content.'),V('méchant','malvado','Le loup est méchant.'),V('facile','fácil','Ce jeu est facile.'),V('difficile','difícil','Ce mot est difficile.'),V('nouveau','novo',"J'ai un nouveau vélo."),V('timide','tímido','Le petit garçon est timide.'),V('sérieux','sério','Le professeur est sérieux.'),V('drôle','engraçado','Ce film est drôle.'),V('léger','leve','Le ballon est léger.'),V('doux','macio','Le chat est doux.'),V('fort','forte','Le lion est fort.')],
+    difficile: [V('merveilleux','maravilhoso',"C'est un voyage merveilleux."),V('délicieux','delicioso','Ce gâteau est délicieux.'),V('généreux','generoso','Mon grand-père est généreux.'),V('ennuyeux','chato','Ce film est ennuyeux.'),V('étrange','estranho',"J'ai entendu un bruit étrange."),V('magnifique','magnífico','La vue est magnifique.'),V('inquiet','preocupado','Le papa est inquiet.'),V('précieux','precioso',"C'est un trésor précieux."),V('bruyant','barulhento','Ce camion est bruyant.'),V('sympathique','simpático','Ton cousin est sympathique.'),V('ambitieux','ambicioso','Le pilote est ambitieux.'),V('silencieux','silencioso','Le chat est silencieux.'),V('épais','grosso','Ce livre est épais.'),V('courageux','corajoso','Le pompier est courageux.'),V('éblouissant','ofuscante','Le soleil est éblouissant.')]
+  },
+  determinant: {
+    name: 'Déterminants', hint: 'le, ces, quelques', tab: '--tab-d', blank: true,
+    facile: [V('le','o','___ chat dort.'),V('la','a','___ maison est grande.'),V('les','os, as','___ enfants jouent.'),V('un','um',"J'ai ___ chien."),V('une','uma',"J'ai ___ sœur."),V('des','uns, umas','Il y a ___ fleurs.'),V('mon','meu',"C'est ___ vélo."),V('ma','minha',"C'est ___ maman."),V('mes','meus, minhas','Ce sont ___ amis.'),V('ton','teu',"C'est ___ livre ?")],
+    normal: [V('ce','este, esse','___ garçon est gentil.'),V('cette','esta, essa','___ fille chante bien.'),V('ces','estes, esses','___ chaussures sont belles.'),V('son','seu, dele','Il cherche ___ chat.'),V('sa','sua, dela','Elle aime ___ voiture.'),V('ses','seus, dele','Il range ___ jouets.'),V('notre','nosso',"C'est ___ école."),V('votre','vosso, de vocês',"C'est ___ maison ?"),V('leur','deles','Ils aiment ___ chien.'),V('du','do (um pouco de)','Je mange ___ pain.'),V('ta','tua',"C'est ___ trousse ?")],
+    difficile: [V('quelques','alguns',"J'ai ___ bonbons."),V('plusieurs','vários','Il y a ___ chats dans le jardin.'),V('chaque','cada','___ jour, je lis un livre.'),V('aucun','nenhum',"Je n'ai ___ problème."),V('aucune','nenhuma',"Il n'y a ___ voiture dans la rue."),V('cet','este (antes de vogal)','___ arbre est très vieux.'),V('leurs','deles (plural)','Ils promènent ___ chiens.'),V('nos','nossos','___ parents sont là.'),V('vos','vossos, de vocês','Prenez ___ cahiers.'),V('quel','qual','___ jour sommes-nous ?'),V('quelle','qual','___ heure est-il ?'),V('certains','certos','___ élèves sont en retard.')]
+  },
+  pronom: {
+    name: 'Pronoms personnels', hint: 'je, nous, leur', tab: '--tab-p', blank: true,
+    facile: [V('je','eu','___ suis content.'),V('tu','tu, você','___ es mon ami.'),V('il','ele','Mon frère ? ___ est grand.'),V('elle','ela','Ma sœur ? ___ est belle.'),V('nous','nós','___ sommes en classe.'),V('vous','vocês','___ êtes gentils.'),V('ils','eles','Les garçons ? ___ jouent au foot.'),V('elles','elas','Les filles ? ___ dansent.')],
+    normal: [V('me','me','Tu ___ donnes la balle ?'),V('te','te','Je ___ vois !'),V('lui','lhe, a ele','Je ___ parle.'),V('leur','lhes, a eles','Je ___ donne un cadeau.'),V('moi','mim, eu',"C'est pour ___."),V('toi','ti, você','Je joue avec ___.'),V('eux','eles','Je vais chez ___.'),V('se','se','Il ___ lave les mains.'),V('le','o','Le livre ? Je ___ lis.'),V('la','a','La pomme ? Je ___ mange.')],
+    difficile: [V('y','lá','Le parc ? J’___ vais demain.'),V('en','disso, dele','Des bonbons ? J’___ veux !'),V('soi','si','Chacun pour ___.'),V('nous-mêmes','nós mesmos',"Nous l'avons fait ___."),V('lui-même','ele mesmo',"Il l'a fait ___."),V('elles','elas','Ce sont ___ qui chantent.'),V('eux','eles','Ce sont ___ qui ont gagné.'),V('vous','vocês, os senhores','Je ___ remercie.'),V('leur','lhes',"Je ___ ai dit bonjour.")]
+  }
+};
+const LVL = { facile: 'Facile', normal: 'Normal', difficile: 'Difficile' };
+const PER = 10;
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// ---------------- page principale ----------------
+let cats = store.get('dc-cats') || ['verbe'];
+function drawCats(){
+  $('cats').innerHTML = '';
+  for (const [k, c] of Object.entries(WORDS)){
+    const b = document.createElement('button'); b.className = 'cat'; b.style.setProperty('--tab', `var(${c.tab})`);
+    b.setAttribute('aria-pressed', cats.includes(k)); b.innerHTML = `<b>${c.name}</b><span>${c.hint}</span><i class="tick">${cats.includes(k) ? '✓' : ''}</i>`;
+    b.onclick = () => { cats = cats.includes(k) ? cats.filter(x => x !== k) : cats.concat(k); if (!cats.length) cats = [k]; store.set('dc-cats', cats); drawCats(); drawBest(); };
+    $('cats').appendChild(b);
+  }
+}
+function bestKey(l){ return 'dc-best-' + l + '-' + cats.slice().sort().join('+'); }
+function drawBest(){ document.querySelectorAll('[data-best]').forEach(e => { const b = store.get(bestKey(e.dataset.best)); e.textContent = b != null ? `Meilleure note : ${b}/20` : ''; }); }
+drawCats(); drawBest();
+document.querySelectorAll('.lvl').forEach(b => b.onclick = () => start(b.dataset.lvl));
+
+// ---------------- la voix ----------------
+let tts = null;
+(async () => { try { if (window.claude && window.claude.use) tts = await window.claude.use('tts'); } catch (e) { tts = null; } })();
+let speaking = 0;
+function setSpeaking(on){ speaking = Math.max(0, speaking + (on ? 1 : -1)); $('b-say').classList.toggle('on', speaking > 0); }
+function frVoice(){ const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null; }
+if (window.speechSynthesis) try { speechSynthesis.onvoiceschanged = () => {}; speechSynthesis.getVoices(); } catch (e) {}
+function webSay(lines, rate){
+  const ss = window.speechSynthesis; if (!ss) return false;
+  try { ss.cancel(); } catch (e) {}
+  const v = frVoice(); setSpeaking(true); let left = lines.length; const done = () => { if (--left === 0) setSpeaking(false); };
+  lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = rate; u.onend = done; u.onerror = done; ss.speak(u); });
+  setTimeout(() => { if (speaking) { speaking = 1; setSpeaking(false); } }, 9000);
+  return true;
+}
+async function say(lines, rate){
+  rate = rate || 0.9; $('sound-msg').hidden = true;
+  if (tts){
+    try { setSpeaking(true); await tts.speak(lines.map(text => ({ text, language: 'fr-FR', rate }))); setSpeaking(false); return; }
+    catch (e) { setSpeaking(false); const c = e && e.code; if (c === 'viewer_stopped' || c === 'busy' || c === 'rate_limited') return; tts = null; }
+  }
+  if (!webSay(lines, rate)){ $('sound-msg').hidden = false; $('sound-msg').textContent = "Le son ne marche pas ici. Regarde le mot pendant 2 secondes :"; const c = $('ctx'); const old = c.innerHTML; c.textContent = lines[0]; setTimeout(() => { if (!G.done) drawCtx(); }, 2000); void old; }
+}
+
+// ---------------- la dictée ----------------
+let G = null;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function start(lvl){
+  let pool = [];
+  for (const k of cats) pool = pool.concat(WORDS[k][lvl].map(x => Object.assign({ cat: k }, x)));
+  shuffle(pool);
+  // mix the categories when several are chosen
+  const list = pool.slice(0, PER);
+  while (list.length < PER) list.push(Object.assign({}, pool[list.length % pool.length]));
+  G = { lvl, list, i: 0, res: [], done: false, hints: 0 };
+  $('home').hidden = true; $('end').hidden = true; $('game').hidden = false;
+  $('g-info').textContent = `${cats.map(k => WORDS[k].name).join(' + ')} · ${LVL[lvl]}`;
+  $('b-hint').hidden = lvl === 'difficile';
+  showWord(true);
+}
+function cur(){ return G.list[G.i]; }
+function drawCtx(){
+  const w = cur(), c = $('ctx');
+  if (WORDS[w.cat].blank){ c.innerHTML = esc(w.ex).replace('___', '<span class="blank"></span>'); }
+  else c.textContent = '';
+}
+const esc = s => s.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
+function slotsFor(w, reveal){ return [...w].map((ch, i) => ch === '-' ? '-' : (i < reveal ? ch : '_')).join(' '); }
+function showWord(speak){
+  const w = cur(); G.done = false; G.hints = 0;
+  $('g-prog').textContent = `Mot ${G.i + 1} / ${PER}`;
+  $('dots').innerHTML = G.list.map((_, i) => `<i class="${i < G.res.length ? G.res[i].s : i === G.i ? 'now' : ''}"></i>`).join('');
+  drawCtx();
+  $('slots').textContent = G.lvl === 'facile' ? slotsFor(w.w, 0) : '';
+  $('answer').value = ''; $('answer').className = ''; $('answer').disabled = false;
+  $('result').hidden = true; $('b-check').textContent = 'Vérifier'; $('b-check').classList.remove('next');
+  $('b-sent').textContent = WORDS[w.cat].blank ? 'Répéter la phrase' : 'Dans une phrase';
+  if (speak) sayWord();
+  setTimeout(() => { try { $('answer').focus({ preventScroll: true }); } catch (e) {} }, 50);
+}
+function full(w){ return w.ex.replace('___', w.w).replace('J’y', "J'y").replace('J’en', "J'en"); }
+function sayWord(rate){ const w = cur(); say(WORDS[w.cat].blank ? [w.w, full(w)] : [w.w], rate); }
+$('b-say').onclick = () => sayWord();
+$('b-slow').onclick = () => sayWord(0.6);
+$('b-sent').onclick = () => { const w = cur(); say([full(w)]); };
+$('b-hint').onclick = () => {
+  if (G.done) return; const w = cur();
+  if (G.lvl === 'facile'){ G.hints = Math.min(w.w.length - 1, G.hints + 1); $('slots').textContent = slotsFor(w.w, G.hints); }
+  else { G.hints = 1; $('slots').textContent = `${[...w.w].length} lettres`; }
+};
+'é è ê ë à â ç ù û î ï ô œ’'.split(' ').forEach(ch => { const b = document.createElement('button'); b.textContent = ch.replace('’', ''); b.type = 'button'; b.onmousedown = e => e.preventDefault(); b.onclick = () => insert(ch.replace('’', '')); $('accents').appendChild(b); });
+const ap = document.createElement('button'); ap.textContent = "'"; ap.type = 'button'; ap.onmousedown = e => e.preventDefault(); ap.onclick = () => insert("'"); $('accents').appendChild(ap);
+const hy = document.createElement('button'); hy.textContent = '-'; hy.type = 'button'; hy.onmousedown = e => e.preventDefault(); hy.onclick = () => insert('-'); $('accents').appendChild(hy);
+function insert(ch){ const a = $('answer'); if (a.disabled) return; const s = a.selectionStart ?? a.value.length, e = a.selectionEnd ?? a.value.length; a.value = a.value.slice(0, s) + ch + a.value.slice(e); a.setSelectionRange(s + ch.length, s + ch.length); a.focus(); }
+const norm = s => s.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
+const plain = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe');
+function grade(ans, w){
+  const okForms = [w.w].concat(w.alt || []);
+  if (okForms.some(f => norm(f) === norm(ans))) return 'ok';
+  if (okForms.some(f => plain(f) === plain(ans))) return G.lvl === 'facile' ? 'ok' : G.lvl === 'normal' ? 'half' : 'no';
+  return 'no';
+}
+function diffHtml(right, mine){
+  // letters of the right word that are not in the longest common sequence get marked
+  const a = [...right], b = [...norm(mine)], n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, out = '';
+  while (i < n){ if (j < m && a[i] === b[j]){ out += esc(a[i]); i++; j++; } else if (j < m && L[i][j + 1] >= L[i + 1][j]) j++; else { out += `<span class="x">${esc(a[i])}</span>`; i++; } }
+  return out;
+}
+const PRAISE = ['Bravo !', 'Très bien !', 'Super !', 'Parfait !', 'Génial !'];
+function check(){
+  if (G.done){ next(); return; }
+  const ans = $('answer').value; if (!ans.trim()){ $('answer').focus(); return; }
+  const w = cur(), s = grade(ans, w); G.done = true;
+  let pts = s === 'ok' ? 2 : s === 'half' ? 1 : 0;
+  G.res.push({ w: w.w, mine: ans.trim(), s, pts });
+  $('answer').className = s; $('answer').disabled = true;
+  const r = $('result'); r.className = 'result ' + s; r.hidden = false;
+  const stamp = s === 'ok' ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : s === 'half' ? 'Presque ! Attention aux accents.' : 'Pas tout à fait…';
+  r.innerHTML = `<div class="stamp">${stamp}</div>
+    <div class="word">${s === 'ok' ? esc(w.w) : diffHtml(w.w, ans)}</div>
+    ${s === 'ok' ? '' : `<div class="mine">Tu as écrit : « ${esc(ans.trim())} »</div>`}
+    <div class="pt">En portugais : <b>${esc(w.pt)}</b></div>
+    <div class="ex">${esc(full(w))}</div>`;
+  if (WORDS[w.cat].blank) $('ctx').innerHTML = esc(w.ex).replace('___', `<b style="color:var(--ink)">${esc(w.w)}</b>`);
+  $('dots').children[G.i].className = s;
+  if (G.lvl === 'facile') $('slots').textContent = '';
+  $('b-check').textContent = G.i < PER - 1 ? 'Mot suivant →' : 'Voir ma note'; $('b-check').classList.add('next');
+  if (s === 'ok') say([stamp.replace(' !', ' !')], 1);
+  else say([w.w], 0.8);
+}
+function next(){ G.i++; if (G.i >= PER) finish(); else showWord(true); }
+$('b-check').onclick = check;
+$('answer').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); check(); } });
+addEventListener('keydown', e => { if (e.key === 'Enter' && G && G.done && document.activeElement !== $('answer') && !$('game').hidden){ e.preventDefault(); next(); } });
+function finish(){
+  const total = G.res.reduce((a, r) => a + r.pts, 0);
+  $('game').hidden = true; $('end').hidden = false;
+  $('e-mark').textContent = `${total}/20`;
+  $('e-comment').textContent = total >= 18 ? 'Excellent ! Bravo !' : total >= 14 ? 'Très bien !' : total >= 10 ? 'Bien. Continue comme ça !' : 'Peut mieux faire. On recommence ?';
+  $('recap').innerHTML = G.res.map(r => `<div><span class="s ${r.s}">${r.s === 'ok' ? '✓' : r.s === 'half' ? '½' : '✗'}</span><span class="w">${esc(r.w)}</span>${r.s === 'ok' ? '' : `<span class="y">tu as écrit « ${esc(r.mine)} »</span>`}</div>`).join('');
+  const k = bestKey(G.lvl), b = store.get(k); if (b == null || total > b) store.set(k, total);
+  if (total >= 14) say([total >= 18 ? 'Excellent ! Bravo !' : 'Très bien !'], 1);
+}
+$('b-again').onclick = () => start(G.lvl);
+$('b-menu').onclick = () => { $('end').hidden = true; $('home').hidden = false; drawBest(); };
+$('b-back').onclick = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} $('game').hidden = true; $('home').hidden = false; drawBest(); };
+})();
+</script>
+
+</body></html>
